@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly Client Dashboard</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,-50..200" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #080808;
+            color: white;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+
+        /* ===========================
+   DASHBOARD
+=========================== */
+
+        .admin-dashboard {
+            min-height: 100vh;
+
+            display: flex;
+
+            background: #080808;
+        }
+
+
+        /* ===========================
+   SIDEBAR
+=========================== */
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            z-index: 1000;
+
+            display: flex;
+            flex-direction: column;
+
+            background:
+                linear-gradient(180deg,
+                    #111111,
+                    #080808);
+
+            border-right: 1px solid #292929;
+
+            transition: 0.4s ease;
+        }
+
+
+        /* LOGO */
+
+        .sidebar-logo {
+            height: 85px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 25px;
+
+            border-bottom: 1px solid #252525;
+        }
+
+        .sidebar-logo img {
+            width: 135px;
+        }
+
+
+        /* MENU */
+
+        .sidebar-menu {
+            flex: 1;
+
+            padding: 25px 14px;
+
+            overflow-y: auto;
+        }
+
+        .menu-title {
+            padding: 0 13px;
+
+            color: #555;
+
+            font-size: 9px;
+            font-weight: 600;
+
+            letter-spacing: 1.7px;
+
+            margin-bottom: 10px;
+        }
+
+        .second-title {
+            margin-top: 30px;
+        }
+
+
+        /* MENU ITEM */
+
+        .menu-item {
+            width: 100%;
+            height: 48px;
+
+            padding: 0 13px;
+
+            margin-bottom: 5px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            position: relative;
+
+            border: none;
+
+            border-radius: 5px;
+
+            background: transparent;
+
+            color: #888;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            text-align: left;
+
+            transition: 0.3s;
+        }
+
+        .menu-item>span:first-child {
+            font-size: 21px;
+        }
+
+        .menu-item:hover {
+            color: white;
+
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+
+        /* ACTIVE MENU */
+
+        .menu-item.active {
+            color: white;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(242, 24, 43, 0.18),
+                    rgba(242, 24, 43, 0.04));
+        }
+
+        .menu-item.active>span:first-child {
+            color: #f2182b;
+        }
+
+        .menu-item.active::before {
+            content: "";
+
+            width: 3px;
+            height: 25px;
+
+            position: absolute;
+
+            left: 0;
+
+            background: #f2182b;
+
+            border-radius: 0 5px 5px 0;
+        }
+
+
+        /* SIDEBAR BOTTOM */
+
+        .sidebar-bottom {
+            min-height: 80px;
+
+            padding: 15px;
+            padding-left:50px;
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            border-top: 1px solid #252525;
+        }
+
+        .admin-mini-profile {
+            flex: 1;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 5px;
+
+            background: url("./src/p3.webp") center/cover no-repeat;
+
+            color: white;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .admin-mini-profile h4 {
+            font-size: 11px;
+
+            margin-bottom: 2px;
+        }
+
+        .admin-mini-profile p {
+            color: #666;
+
+            font-size: 9px;
+        }
+
+        .user-email{
+            font-size: 12px !important;
+        }
+
+        .logout-btn {
+            width: 35px;
+            height: 35px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border: none;
+
+            background: transparent;
+
+            color: #777;
+
+            cursor: pointer;
+
+            border-radius: 5px;
+        }
+
+          .logout-btn span{
+            font-size: 20px;
+          }
+
+        .logout-btn:hover {
+            color: #f2182b;
+
+        }
+
+
+        /* ===========================
+   MAIN
+=========================== */
+
+        .admin-main {
+            width: calc(100% - 260px);
+
+            min-height: 100vh;
+
+            margin-left: 260px;
+        }
+
+
+        /* ===========================
+   HEADER
+=========================== */
+
+        .admin-header {
+            height: 85px;
+
+            padding: 0 30px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 500;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(13, 13, 13, 0.95);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid #292929;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .header-left h2 {
+            font-size: 18px;
+
+            margin-bottom: 3px;
+        }
+
+        .header-left p {
+            color: #666;
+
+            font-size: 10px;
+        }
+
+
+        /* MOBILE MENU */
+
+        .mobile-menu {
+            display: none;
+
+            width: 40px;
+            height: 40px;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #171717;
+
+            border: 1px solid #333;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+
+        /* HEADER RIGHT */
+
+        .header-right {
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        /* SEARCH */
+
+        .header-search {
+            width: 240px;
+            height: 42px;
+
+            padding: 0 13px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            background: #171717;
+
+            border: 1px solid #303030;
+
+            border-radius: 5px;
+        }
+
+        .header-search span {
+            color: #666;
+
+            font-size: 19px;
+        }
+
+        .header-search input {
+            width: 100%;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 11px;
+        }
+
+
+        /* HEADER ICON */
+
+        .header-icon {
+            width: 42px;
+            height: 42px;
+
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border: 1px solid #303030;
+
+            border-radius: 5px;
+
+            background: #171717;
+
+            color: #aaa;
+
+            cursor: pointer;
+        }
+
+        .header-icon i {
+            width: 6px;
+            height: 6px;
+
+            position: absolute;
+
+            right: 9px;
+            top: 8px;
+
+            border-radius: 50%;
+
+            background: #f2182b;
+        }
+
+
+        /* PROFILE */
+
+        .header-profile {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            padding-left: 15px;
+
+            border-left: 1px solid #303030;
+        }
+
+        .header-profile h4 {
+            font-size: 11px;
+        }
+
+        .header-profile p {
+            color: #666;
+
+            font-size: 9px;
+        }
+
+        .header-profile>span {
+            color: #777;
+        }
+
+
+        /* ===========================
+   SECTIONS
+=========================== */
+
+        .dashboard-section {
+            display: none;
+
+            padding: 30px;
+
+            animation: dashboardFade 0.4s ease;
+        }
+
+        .dashboard-section.active-section {
+            display: block;
+        }
+
+        @keyframes dashboardFade {
+
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* ===========================
+   WELCOME BANNER
+=========================== */
+
+        .welcome-banner {
+            min-height: 190px;
+
+            padding: 35px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 30px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 85% 50%,
+                    rgba(242, 24, 43, 0.14),
+                    transparent 25%),
+                linear-gradient(135deg,
+                    #171717,
+                    #0d0d0d);
+
+            border: 1px solid #2c2c2c;
+
+            border-radius: 8px;
+
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner::after {
+            content: "";
+
+            width: 250px;
+            height: 250px;
+
+            position: absolute;
+
+            right: -100px;
+            top: -100px;
+
+            border: 1px solid rgba(242, 24, 43, 0.2);
+
+            transform: rotate(45deg);
+        }
+
+        .welcome-tag {
+            color: #f2182b !important;
+
+            font-size: 9px !important;
+
+            font-weight: 600;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px !important;
+        }
+
+        .welcome-banner h1 {
+            font-size: clamp(25px, 3vw, 35px);
+
+            margin-bottom: 10px;
+        }
+
+        .welcome-banner h1 span {
+            color: #f2182b;
+        }
+
+        .welcome-banner p {
+            max-width: 650px;
+
+            color: #777;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        /* BUTTON */
+
+        .primary-btn {
+            min-height: 45px;
+
+            padding: 0 18px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            position: relative;
+
+            z-index: 2;
+
+            border: none;
+
+            border-radius: 5px;
+
+            background: #f2182b;
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background: #d60d20;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 25px rgba(242, 24, 43, 0.2);
+        }
+
+        .primary-btn span {
+            font-size: 18px;
+        }
+
+
+        /* ===========================
+   STATS
+=========================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            min-height: 160px;
+
+            padding: 20px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(145deg,
+                    #171717,
+                    #101010);
+
+            border: 1px solid #292929;
+
+            border-radius: 7px;
+
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color:
+                rgba(242, 24, 43, 0.5);
+
+            transform: translateY(-3px);
+        }
+
+        .stat-card::after {
+            content: "";
+
+            width: 80px;
+            height: 80px;
+
+            position: absolute;
+
+            right: -40px;
+            top: -40px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(242, 24, 43, 0.05);
+        }
+
+        .stat-top {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 5px;
+
+            background:
+                rgba(242, 24, 43, 0.1);
+
+            color: #f2182b;
+        }
+
+        .stat-icon span {
+            font-size: 21px;
+        }
+
+        .increase {
+            color: #48b97c;
+
+            font-size: 9px;
+        }
+
+        .warning {
+            color: #f1a93b;
+
+            font-size: 9px;
+        }
+
+        .stat-card>p {
+            color: #777;
+
+            font-size: 10px;
+
+            margin-bottom: 4px;
+        }
+
+        .stat-card h2 {
+            font-size: 25px;
+
+            margin-bottom: 8px;
+        }
+
+        .stat-footer {
+            color: #555;
+
+            font-size: 9px;
+        }
+
+
+        /* PROGRESS */
+
+        .progress {
+            width: 100%;
+            height: 4px;
+
+            margin-top: 20px;
+
+            background: #282828;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+        .progress span {
+            height: 100%;
+
+            display: block;
+
+            background: #f2182b;
+
+            border-radius: 10px;
+        }
+
+
+        /* ===========================
+   DASHBOARD GRID
+=========================== */
+
+        .dashboard-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.8fr) minmax(300px, 0.8fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* CARD */
+
+        .dashboard-card {
+            padding: 22px;
+            background:
+                linear-gradient(145deg,
+                    #151515,
+                    #0f0f0f);
+
+            border: 1px solid #292929;
+
+            border-radius: 7px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .card-heading h3 {
+            font-size: 14px;
+
+            margin-bottom: 3px;
+        }
+
+        .card-heading p {
+            color: #666;
+
+            font-size: 9px;
+        }
+
+        .card-heading select {
+            padding: 8px 10px;
+
+            outline: none;
+
+            background: #181818;
+
+            border: 1px solid #333;
+
+            color: #aaa;
+
+            border-radius: 4px;
+
+            font-size: 9px;
+        }
+
+
+        /* ===========================
+   FAKE CHART
+=========================== */
+
+        .fake-chart {
+            height: 260px;
+            position: relative;
+        }
+
+        .chart-lines {
+            height: 210px;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            position: absolute;
+
+            inset: 0 0 auto;
+        }
+
+        .chart-lines span {
+            width: 100%;
+
+            border-top:
+                1px dashed #292929;
+        }
+
+        .bars {
+            height: 230px;
+
+            padding: 0 15px;
+
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-around;
+
+            gap: 20px;
+        }
+
+        .bars>div {
+            width: clamp(15px, 3vw, 45px);
+            height: 100%;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: flex-end;
+            align-items: center;
+
+            gap: 8px;
+        }
+
+        .bars span {
+            width: 100%;
+
+            display: block;
+
+            background:
+                linear-gradient(to top,
+                    #a20b19,
+                    #f2182b);
+
+            border-radius: 4px 4px 0 0;
+
+            transition: 0.3s;
+        }
+
+        .bars span:hover {
+            filter: brightness(1.2);
+        }
+
+        .bars p {
+            color: #666;
+
+            font-size: 9px;
+        }
+
+
+        @media (max-width:480px) {}
+
+        /* ===========================
+   MODULES
+=========================== */
+
+        .module-list {
+            display: flex;
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .module-row {
+            padding: 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 10px;
+
+            border: 1px solid #292929;
+
+            background: #121212;
+
+            border-radius: 5px;
+        }
+
+        .module-info {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .module-icon {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: #f2182b;
+
+            background:
+                rgba(242, 24, 43, 0.08);
+
+            border-radius: 5px;
+        }
+
+        .module-icon span {
+            font-size: 19px;
+        }
+
+        .module-info h4 {
+            font-size: 11px;
+
+            margin-bottom: 2px;
+        }
+
+        .module-info p {
+            color: #666;
+
+            font-size: 8px;
+        }
+
+        .status {
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 8px;
+        }
+
+        .active-status {
+            color: #4ac084;
+
+            background:
+                rgba(74, 192, 132, 0.08);
+        }
+
+
+        /* ===========================
+   TABLE
+=========================== */
+
+        .table-card {
+            padding: 0;
+
+            overflow: hidden;
+        }
+
+        .table-card .card-heading {
+            padding: 22px;
+
+            margin: 0;
+        }
+
+        .view-btn {
+            padding: 8px 13px;
+
+            border: 1px solid #333;
+
+            background: #181818;
+
+            color: #aaa;
+
+            border-radius: 4px;
+
+            font-size: 9px;
+
+            cursor: pointer;
+        }
+
+        .table-responsive {
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 750px;
+        }
+
+        th {
+            padding: 13px 20px;
+
+            text-align: left;
+
+            color: #555;
+
+            background: #111;
+
+            border-top: 1px solid #292929;
+            border-bottom: 1px solid #292929;
+
+            font-size: 8px;
+            font-weight: 600;
+
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 15px 20px;
+
+            color: #aaa;
+
+            border-bottom: 1px solid #242424;
+
+            font-size: 10px;
+        }
+
+        .table-user {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .client-avatar {
+            width: 35px;
+            height: 35px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(242, 24, 43, 0.1);
+
+            color: #f2182b;
+
+            border-radius: 5px;
+
+            font-size: 10px;
+        }
+
+        .table-user h4 {
+            color: #ddd;
+
+            font-size: 10px;
+
+            margin-bottom: 2px;
+        }
+
+        .table-user p {
+            color: #555;
+
+            font-size: 8px;
+        }
+
+        .table-status {
+            padding: 5px 9px;
+
+            color: #4ac084;
+
+            background:
+                rgba(74, 192, 132, 0.08);
+
+            border-radius: 20px;
+
+            font-size: 8px;
+        }
+
+        .action-btn {
+            border: none;
+
+            background: transparent;
+
+            color: #777;
+
+            cursor: pointer;
+        }
+
+
+        /* ===========================
+   SECTION HEADING
+=========================== */
+
+        .section-heading {
+            min-height: 100px;
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+
+            background:
+                linear-gradient(135deg,
+                    #171717,
+                    #101010);
+
+            border: 1px solid #292929;
+
+            border-left: 3px solid #f2182b;
+
+            border-radius: 7px;
+        }
+
+        .section-heading h1 {
+            font-size: 22px;
+
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: #666;
+
+            font-size: 10px;
+        }
+
+
+        /* ===========================
+   SETTINGS
+=========================== */
+
+        .settings-card {
+            max-width: 900px;
+        }
+
+        .settings-card>h3 {
+            font-size: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .settings-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .settings-grid label {
+            display: block;
+
+            color: #888;
+
+            font-size: 10px;
+
+            margin-bottom: 7px;
+        }
+
+        .settings-grid input {
+            width: 100%;
+            height: 45px;
+
+            padding: 0 13px;
+
+            outline: none;
+
+            border: 1px solid #333;
+
+            border-radius: 5px;
+
+            background: #101010;
+
+            color: white;
+
+            font-size: 11px;
+        }
+
+        .settings-grid input:focus {
+            border-color: #f2182b;
+        }
+
+
+        /* ===========================
+   RESPONSIVE
+=========================== */
+
+        @media (max-width: 1200px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+
+                box-shadow:
+                    10px 0 40px rgba(0, 0, 0, 0.5);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                width: 100%;
+
+                margin-left: 0;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .header-search {
+                display: none;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .admin-header {
+                padding: 0 15px;
+            }
+
+            .header-left p {
+                display: none;
+            }
+
+            .header-profile>div:not(.admin-avatar),
+            .header-profile>span {
+                display: none;
+            }
+
+            .dashboard-section {
+                padding: 20px 15px;
+            }
+
+            .welcome-banner {
+                padding: 25px;
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-dashboard">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <img src="./src/logo.webp" alt="Stackly Logo">
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-title">MAIN MENU</p>
+
+                <button class="menu-item active" data-section="dashboard">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="menu-item" data-section="services">
+                    <span class="material-symbols-outlined">apps</span>
+                    <span>My Services</span>
+                </button>
+
+                <button class="menu-item" data-section="projects">
+                    <span class="material-symbols-outlined">work</span>
+                    <span>My Projects</span>
+                </button>
+
+                <button class="menu-item" data-section="invoices">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span>Invoices</span>
+                </button>
+
+                <button class="menu-item" data-section="subscription">
+                    <span class="material-symbols-outlined">workspace_premium</span>
+                    <span>Subscription</span>
+                </button>
+
+                <p class="menu-title second-title">ACCOUNT</p>
+
+                <button class="menu-item" data-section="support">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    <span>Support</span>
+                </button>
+
+                <button class="menu-item" data-section="notifications">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span>Notifications</span>
+                </button>
+
+                <button class="menu-item" data-section="settings">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Settings</span>
+                </button>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+                    
+
+                <button class="logout-btn">Logout
+                    <span class="material-symbols-outlined">logout</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="admin-main">
+
+
+            <!-- HEADER -->
+
+            <header class="admin-header">
+
+                <div class="header-left">
+
+                    <button class="mobile-menu" id="mobileMenu">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div>
+                        <h2 id="pageTitle">Dashboard</h2>
+
+                        <p>
+                            Welcome back, here's what's happening today.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="header-right">
+
+                    <div class="header-search">
+
+                        <span class="material-symbols-outlined">
+                            search
+                        </span>
+
+                        <input type="text" placeholder="Search...">
+
+                    </div>
+
+
+                    <button class="header-icon">
+
+                        <span class="material-symbols-outlined">
+                            notifications
+                        </span>
+
+                        <i></i>
+
+                    </button>
+
+
+                    <div class="header-profile">
+
+                    
+
+                            <div class="admin-avatar">
+                       
+                            </div>
+
+                            <div>
+                                <h4 class="username">Client User</h4>
+                                <p class="user-email">client@gmail.com</p>
+                            </div>
+
+            
+                        <span class="material-symbols-outlined">
+                            keyboard_arrow_down
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section class="dashboard-section active-section" id="dashboard">
+
+                <div class="welcome-banner">
+                    <div>
+                        <p class="welcome-tag">CLIENT PORTAL</p>
+                        <h1>Welcome Back, <span>Client.</span></h1>
+                        <p>
+                            Manage your ERP services, track active projects, view invoices
+                            and access all your business solutions from one secure dashboard.
+                        </p>
+                    </div>
+
+                    <button class="primary-btn">
+                        <span class="material-symbols-outlined">support_agent</span>
+                        Contact Support
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <span class="material-symbols-outlined">apps</span>
+                            </div>
+                            <span class="increase">Active</span>
+                        </div>
+                        <p>Active Services</p>
+                        <h2>6</h2>
+                        <div class="stat-footer"><span>ERP modules currently enabled</span></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <span class="material-symbols-outlined">work</span>
+                            </div>
+                            <span class="increase">+2 New</span>
+                        </div>
+                        <p>Active Projects</p>
+                        <h2>8</h2>
+                        <div class="stat-footer"><span>3 projects nearing completion</span></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <span class="material-symbols-outlined">receipt_long</span>
+                            </div>
+                            <span class="warning">2 Pending</span>
+                        </div>
+                        <p>Pending Invoices</p>
+                        <h2>₹48,500</h2>
+                        <div class="stat-footer"><span>Next payment due 28 Jul 2026</span></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <span class="material-symbols-outlined">workspace_premium</span>
+                            </div>
+                            <span class="increase">Active</span>
+                        </div>
+                        <p>Current Plan</p>
+                        <h2>Enterprise</h2>
+                        <div class="stat-footer"><span>Renews on 15 Dec 2026</span></div>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="dashboard-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Project Progress</h3>
+                                <p>Track your active ERP implementation projects</p>
+                            </div>
+                            <button class="view-btn">View Projects</button>
+                        </div>
+
+                        <div class="module-list">
+
+                            <div class="module-row">
+                                <div class="module-info">
+                                    <div class="module-icon">
+                                        <span class="material-symbols-outlined">account_balance_wallet</span>
+                                    </div>
+                                    <div>
+                                        <h4>Finance ERP Integration</h4>
+                                        <p>Implementation in progress</p>
+                                    </div>
+                                </div>
+                                <div style="min-width:100px;">
+                                    <p style="font-size:9px;color:#aaa;margin-bottom:5px;">85% Complete</p>
+                                    <div class="progress" style="margin-top:0;">
+                                        <span style="width:85%"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="module-row">
+                                <div class="module-info">
+                                    <div class="module-icon">
+                                        <span class="material-symbols-outlined">inventory_2</span>
+                                    </div>
+                                    <div>
+                                        <h4>Inventory Management</h4>
+                                        <p>System configuration</p>
+                                    </div>
+                                </div>
+                                <div style="min-width:100px;">
+                                    <p style="font-size:9px;color:#aaa;margin-bottom:5px;">62% Complete</p>
+                                    <div class="progress" style="margin-top:0;">
+                                        <span style="width:62%"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="module-row">
+                                <div class="module-info">
+                                    <div class="module-icon">
+                                        <span class="material-symbols-outlined">groups</span>
+                                    </div>
+                                    <div>
+                                        <h4>Workforce Management</h4>
+                                        <p>Testing and deployment</p>
+                                    </div>
+                                </div>
+                                <div style="min-width:100px;">
+                                    <p style="font-size:9px;color:#aaa;margin-bottom:5px;">94% Complete</p>
+                                    <div class="progress" style="margin-top:0;">
+                                        <span style="width:94%"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>My ERP Services</h3>
+                                <p>Your currently active modules</p>
+                            </div>
+                        </div>
+
+                        <div class="module-list">
+
+                            <div class="module-row">
+                                <div class="module-info">
+                                    <div class="module-icon">
+                                        <span class="material-symbols-outlined">monitoring</span>
+                                    </div>
+                                    <div>
+                                        <h4>Business</h4>
+                                        <p>Operations management</p>
+                                    </div>
+                                </div>
+                                <span class="status active-status">Active</span>
+                            </div>
+
+                            <div class="module-row">
+                                <div class="module-info">
+                                    <div class="module-icon">
+                                        <span class="material-symbols-outlined">account_balance_wallet</span>
+                                    </div>
+                                    <div>
+                                        <h4>Finance</h4>
+                                        <p>Financial management</p>
+                                    </div>
+                                </div>
+                                <span class="status active-status">Active</span>
+                            </div>
+
+                            <div class="module-row">
+                                <div class="module-info">
+                                    <div class="module-icon">
+                                        <span class="material-symbols-outlined">inventory_2</span>
+                                    </div>
+                                    <div>
+                                        <h4>Inventory</h4>
+                                        <p>Inventory & stock management</p>
+                                    </div>
+                                </div>
+                                <span class="status active-status">Active</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card table-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent Invoices</h3>
+                            <p>View your latest invoices and payment status</p>
+                        </div>
+                        <button class="view-btn">View All</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>INVOICE</th>
+                                    <th>SERVICE</th>
+                                    <th>AMOUNT</th>
+                                    <th>STATUS</th>
+                                    <th>DATE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#INV-2026-042</td>
+                                    <td>ERP Enterprise Plan</td>
+                                    <td>₹32,500</td>
+                                    <td><span class="table-status">Paid</span></td>
+                                    <td>12 Jul 2026</td>
+                                    <td>
+                                        <button class="action-btn">
+                                            <span class="material-symbols-outlined">download</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#INV-2026-043</td>
+                                    <td>Inventory Module</td>
+                                    <td>₹16,000</td>
+                                    <td><span class="warning">Pending</span></td>
+                                    <td>18 Jul 2026</td>
+                                    <td>
+                                        <button class="action-btn">
+                                            <span class="material-symbols-outlined">visibility</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= MY SERVICES ================= -->
+
+            <section class="dashboard-section" id="services">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My ERP Services</h1>
+                        <p>View and manage all ERP modules enabled for your business account.</p>
+                    </div>
+                    <button class="primary-btn">Explore Services</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p>Active Services</p>
+                        <h2>6</h2>
+                        <div class="progress"><span style="width:85%"></span></div>
+                    </div>
+                    <div class="stat-card">
+                        <p>Available Modules</p>
+                        <h2>12</h2>
+                        <div class="progress"><span style="width:65%"></span></div>
+                    </div>
+                    <div class="stat-card">
+                        <p>Service Availability</p>
+                        <h2>99.9%</h2>
+                        <div class="progress"><span style="width:99%"></span></div>
+                    </div>
+                    <div class="stat-card">
+                        <p>Support Level</p>
+                        <h2>Premium</h2>
+                        <div class="progress"><span style="width:90%"></span></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Enabled ERP Modules</h3>
+                            <p>Services available for your organization</p>
+                        </div>
+                    </div>
+                    <div class="module-list">
+                        <div class="module-row">
+                            <div class="module-info">
+                                <div class="module-icon"><span class="material-symbols-outlined">monitoring</span></div>
+                                <div><h4>Business Management</h4><p>Projects and operations management</p></div>
+                            </div>
+                            <span class="status active-status">Active</span>
+                        </div>
+                        <div class="module-row">
+                            <div class="module-info">
+                                <div class="module-icon"><span class="material-symbols-outlined">account_balance_wallet</span></div>
+                                <div><h4>Finance Management</h4><p>Invoices, expenses and financial tracking</p></div>
+                            </div>
+                            <span class="status active-status">Active</span>
+                        </div>
+                        <div class="module-row">
+                            <div class="module-info">
+                                <div class="module-icon"><span class="material-symbols-outlined">inventory_2</span></div>
+                                <div><h4>Inventory Management</h4><p>Products, stock and warehouse resources</p></div>
+                            </div>
+                            <span class="status active-status">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= PROJECTS ================= -->
+
+            <section class="dashboard-section" id="projects">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Projects</h1>
+                        <p>Track the progress and status of your ERP implementation projects.</p>
+                    </div>
+                    <button class="primary-btn">Request Project</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><p>Total Projects</p><h2>12</h2></div>
+                    <div class="stat-card"><p>In Progress</p><h2>5</h2></div>
+                    <div class="stat-card"><p>Completed</p><h2>6</h2></div>
+                    <div class="stat-card"><p>Pending</p><h2>1</h2></div>
+                </div>
+
+                <div class="dashboard-card table-card">
+                    <div class="card-heading">
+                        <div><h3>Project Overview</h3><p>Your latest ERP projects</p></div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>PROJECT</th><th>MODULE</th><th>PROGRESS</th><th>STATUS</th><th>DEADLINE</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Finance ERP Integration</td><td>Finance</td><td>85%</td><td><span class="table-status">In Progress</span></td><td>05 Aug 2026</td></tr>
+                                <tr><td>Inventory Setup</td><td>Inventory</td><td>62%</td><td><span class="table-status">In Progress</span></td><td>18 Aug 2026</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= INVOICES ================= -->
+
+            <section class="dashboard-section" id="invoices">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Invoices & Payments</h1>
+                        <p>View invoices, track payment status and manage your billing history.</p>
+                    </div>
+                    <button class="primary-btn">View Payments</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><p>Total Invoices</p><h2>24</h2></div>
+                    <div class="stat-card"><p>Paid</p><h2>21</h2></div>
+                    <div class="stat-card"><p>Pending</p><h2>2</h2></div>
+                    <div class="stat-card"><p>Total Due</p><h2>₹48,500</h2></div>
+                </div>
+
+                <div class="dashboard-card table-card">
+                    <div class="card-heading">
+                        <div><h3>Billing History</h3><p>Recent invoices for your account</p></div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>INVOICE</th><th>SERVICE</th><th>AMOUNT</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#INV-2026-042</td><td>ERP Enterprise Plan</td><td>₹32,500</td>
+                                    <td><span class="table-status">Paid</span></td><td>12 Jul 2026</td>
+                                    <td><button class="action-btn"><span class="material-symbols-outlined">download</span></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#INV-2026-043</td><td>Inventory Module</td><td>₹16,000</td>
+                                    <td><span class="warning">Pending</span></td><td>18 Jul 2026</td>
+                                    <td><button class="action-btn"><span class="material-symbols-outlined">visibility</span></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= SUBSCRIPTION ================= -->
+
+            <section class="dashboard-section" id="subscription">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Subscription</h1>
+                        <p>Manage your ERP subscription, billing cycle and enabled features.</p>
+                    </div>
+                    <button class="primary-btn">Upgrade Plan</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <div><h3>Enterprise Plan</h3><p>Your current ERP subscription</p></div>
+                        <span class="status active-status">Active</span>
+                    </div>
+
+                    <div class="stats-grid" style="margin-bottom:0;">
+                        <div class="stat-card"><p>Plan</p><h2>Enterprise</h2></div>
+                        <div class="stat-card"><p>Billing</p><h2>Annual</h2></div>
+                        <div class="stat-card"><p>Active Modules</p><h2>6</h2></div>
+                        <div class="stat-card"><p>Renewal</p><h2 style="font-size:18px;">15 Dec 2026</h2></div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= SUPPORT ================= -->
+
+            <section class="dashboard-section" id="support">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Support Center</h1>
+                        <p>Get assistance from our ERP support team and track your support requests.</p>
+                    </div>
+                    <button class="primary-btn">+ Create Ticket</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><p>Total Tickets</p><h2>18</h2></div>
+                    <div class="stat-card"><p>Open Tickets</p><h2>2</h2></div>
+                    <div class="stat-card"><p>Resolved</p><h2>16</h2></div>
+                    <div class="stat-card"><p>Avg. Response</p><h2>1.2 hrs</h2></div>
+                </div>
+
+                <div class="dashboard-card table-card">
+                    <div class="card-heading">
+                        <div><h3>Recent Support Tickets</h3><p>Track your latest support requests</p></div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>TICKET</th><th>SUBJECT</th><th>PRIORITY</th><th>STATUS</th><th>UPDATED</th></tr></thead>
+                            <tbody>
+                                <tr><td>#SUP-1084</td><td>Invoice export issue</td><td>Medium</td><td><span class="table-status">Open</span></td><td>Today</td></tr>
+                                <tr><td>#SUP-1078</td><td>Inventory sync support</td><td>High</td><td><span class="table-status">Resolved</span></td><td>18 Jul 2026</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= NOTIFICATIONS ================= -->
+
+            <section class="dashboard-section" id="notifications">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Notifications</h1>
+                        <p>Stay updated with project, billing and account notifications.</p>
+                    </div>
+                    <button class="primary-btn">Mark All Read</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="module-list">
+
+                        <div class="module-row">
+                            <div class="module-info">
+                                <div class="module-icon"><span class="material-symbols-outlined">receipt_long</span></div>
+                                <div><h4>New Invoice Generated</h4><p>Invoice #INV-2026-043 is now available.</p></div>
+                            </div>
+                            <span class="warning">Today</span>
+                        </div>
+
+                        <div class="module-row">
+                            <div class="module-info">
+                                <div class="module-icon"><span class="material-symbols-outlined">task_alt</span></div>
+                                <div><h4>Project Milestone Completed</h4><p>Workforce ERP testing has been completed.</p></div>
+                            </div>
+                            <span class="status active-status">Completed</span>
+                        </div>
+
+                        <div class="module-row">
+                            <div class="module-info">
+                                <div class="module-icon"><span class="material-symbols-outlined">support_agent</span></div>
+                                <div><h4>Support Ticket Updated</h4><p>Your support request has received a reply.</p></div>
+                            </div>
+                            <span class="increase">New</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= SETTINGS ================= -->
+
+            <section class="dashboard-section" id="settings">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Account Settings</h1>
+                        <p>Manage your client profile and account preferences.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card settings-card">
+                    <h3>Profile Information</h3>
+
+                    <div class="settings-grid">
+                        <div>
+                            <label>Client Name</label>
+                            <input type="text" value="Client User">
+                        </div>
+
+                        <div>
+                            <label>Email Address</label>
+                            <input type="email" value="client@gmail.com">
+                        </div>
+
+                        <div>
+                            <label>Company Name</label>
+                            <input type="text" value="TechNova Pvt Ltd">
+                        </div>
+
+                        <div>
+                            <label>Phone Number</label>
+                            <input type="text" value="+91 98765 43210">
+                        </div>
+                    </div>
+
+                    <button class="primary-btn">Save Changes</button>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        // ========================================
+        // SIDEBAR SECTION SWITCH
+        // ========================================
+
+        const menuItems =
+            document.querySelectorAll(".menu-item");
+
+        const dashboardSections =
+            document.querySelectorAll(
+                ".dashboard-section"
+            );
+        const pageTitle =
+            document.querySelector("#pageTitle");
+
+
+        menuItems.forEach((menu) => {
+
+            menu.addEventListener("click", () => {
+
+                // Get section name
+
+                const sectionName =
+                    menu.dataset.section;
+
+
+                // Remove active from all menus
+
+                menuItems.forEach((item) => {
+
+                    item.classList.remove("active");
+
+                });
+
+
+                // Add active to clicked menu
+
+                menu.classList.add("active");
+
+
+                // Hide all sections
+
+                dashboardSections.forEach(
+                    (section) => {
+
+                        section.classList.remove(
+                            "active-section"
+                        );
+
+                    }
+                );
+
+
+                // Show selected section
+
+                const selectedSection =
+                    document.querySelector(
+                        "#" + sectionName
+                    );
+
+
+                if (selectedSection) {
+
+                    selectedSection.classList.add(
+                        "active-section"
+                    );
+
+                }
+
+
+                // Change Header Title
+
+                pageTitle.textContent = menu.querySelector("span:last-child").textContent;
+
+
+                // Close mobile sidebar
+
+                sidebar.classList.remove("show");
+
+            });
+
+        });
+
+
+
+        // ========================================
+        // MOBILE SIDEBAR
+        // ========================================
+
+        const mobileMenu =
+            document.querySelector("#mobileMenu");
+
+        const sidebar =
+            document.querySelector("#sidebar");
+
+
+        mobileMenu.addEventListener("click", () => {
+
+            sidebar.classList.toggle("show");
+
+        });
+
+
+
+        // ========================================
+        // CLOSE SIDEBAR OUTSIDE CLICK
+        // ========================================
+
+        document.addEventListener("click", (e) => {
+
+            if (window.innerWidth <= 900) {
+
+                if (
+                    !sidebar.contains(e.target) &&
+                    !mobileMenu.contains(e.target)
+                ) {
+
+                    sidebar.classList.remove("show");
+
+                }
+
+            }
+
+        });
+
+
+
+        // ========================================
+        // LOGOUT
+        // ========================================
+
+        const logoutBtn =
+            document.querySelector(".logout-btn");
+
+
+        logoutBtn.addEventListener("click", () => {
+
+            const confirmLogout =
+                confirm(
+                    "Are you sure you want to logout?"
+                );
+
+
+            if (confirmLogout) {
+
+                // Redirect to login page
+
+                window.location.href =
+                    "login.html";
+
+            }
+
+        });
+
+        const userEmail = document.querySelector(".user-email");
+
+        const savedEmail = localStorage.getItem("inputemail");
+
+        if (savedEmail) { userEmail.textContent = savedEmail; }
+    </script>
+</body>
+
+</html>

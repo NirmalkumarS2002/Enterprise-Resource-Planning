@@ -1,0 +1,606 @@
+<!-- ============================================================
+     ERP BLOG PAGE — 6 SECTIONS
+     Theme matched to existing site: --pcolor:#EA1B29, font: Outfit
+     No navbar / no footer included — paste this between your
+     existing <header> and <footer> blocks.
+     ============================================================ -->
+
+<style>
+    :root {
+        --pcolor: #EA1B29;
+        --dark: #101315;
+    }
+
+    .blog-page * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Outfit", sans-serif;
+    }
+
+    /* ===================== 1. PAGE BANNER ===================== */
+    .bpage-banner {
+        min-height: 55vh;
+        padding-top: 180px;
+        padding-bottom: 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(125deg, rgba(0,0,0,0.75), rgba(0,0,0,0.6)),
+            url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+    }
+
+    .bpage-banner h6 {
+        color: var(--pcolor);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .bpage-banner h1 {
+        color: white;
+        font-size: clamp(32px, 6vw, 64px);
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .bpage-crumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255,255,255,0.8);
+        font-size: 16px;
+    }
+
+    .bpage-crumb a {
+        color: white;
+        text-decoration: none;
+    }
+
+    .bpage-crumb span {
+        color: var(--pcolor);
+    }
+
+    /* ===================== 2. FEATURED POST ===================== */
+    .bfeature-section {
+        padding: 80px 100px;
+        background: #0d0f10;
+    }
+
+    .bfeature-card {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(234,27,41,0.25);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .bfeature-img {
+        background: url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop") center/cover no-repeat;
+        min-height: 420px;
+    }
+
+    .bfeature-content {
+        padding: 50px 55px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .bfeature-tag {
+        width: fit-content;
+        padding: 6px 16px;
+        background: var(--pcolor);
+        color: white;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+
+    .bfeature-content h2 {
+        color: white;
+        font-size: clamp(24px, 2.8vw, 34px);
+        line-height: 1.3;
+        margin-bottom: 18px;
+    }
+
+    .bfeature-content p {
+        color: rgba(255,255,255,0.75);
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .bfeature-meta {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .bfeature-meta div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255,255,255,0.6);
+        font-size: 14px;
+    }
+
+    .bfeature-meta i {
+        color: var(--pcolor);
+    }
+
+    .bfeature-btn {
+        width: fit-content;
+        padding: 14px 28px;
+        background: transparent;
+        border: 1px solid var(--pcolor);
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: .5s ease;
+    }
+
+    .bfeature-btn:hover {
+        background: var(--pcolor);
+    }
+
+    /* ===================== 3. BLOG GRID ===================== */
+    .bgrid-section {
+        padding: 80px 100px;
+        background: var(--dark);
+    }
+
+    .bgrid-head {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .bgrid-head h6 {
+        color: var(--pcolor);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 15px;
+        margin-bottom: 12px;
+    }
+
+    .bgrid-head h2 {
+        color: white;
+        font-size: clamp(28px, 3.5vw, 42px);
+    }
+
+    .bgrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .bcard {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: .5s ease;
+    }
+
+    .bcard:hover {
+        transform: translateY(-8px);
+        border-color: var(--pcolor);
+    }
+
+    .bcard-img {
+        height: 220px;
+        overflow: hidden;
+    }
+
+    .bcard-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .6s ease;
+    }
+
+    .bcard:hover .bcard-img img {
+        transform: scale(1.1);
+    }
+
+    .bcard-body {
+        padding: 25px;
+    }
+
+    .bcard-date {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--pcolor);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .bcard-body h3 {
+        color: white;
+        font-size: 20px;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    .bcard-body p {
+        color: rgba(255,255,255,0.7);
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .bcard-link {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: .5s ease;
+    }
+
+    .bcard-link:hover {
+        color: var(--pcolor);
+    }
+
+    /* ===================== 4. CATEGORIES ===================== */
+    .bcat-section {
+        padding: 70px 100px;
+        background: #0d0f10;
+    }
+
+    .bcat-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .bcat-card {
+        text-align: center;
+        padding: 30px 15px;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 8px;
+        text-decoration: none;
+        transition: .5s ease;
+    }
+
+    .bcat-card:hover {
+        border-color: var(--pcolor);
+        background: rgba(234,27,41,0.08);
+    }
+
+    .bcat-card i {
+        font-size: 26px;
+        color: var(--pcolor);
+        margin-bottom: 15px;
+        display: inline-block;
+    }
+
+    .bcat-card h4 {
+        color: white;
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .bcat-card span {
+        color: rgba(255,255,255,0.55);
+        font-size: 13px;
+    }
+
+    /* ===================== 5. AUTHOR SPOTLIGHT ===================== */
+    .bauthor-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--dark);
+    }
+
+    .bauthor-img {
+        background: url("https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1200&auto=format&fit=crop") center/cover no-repeat;
+        min-height: 420px;
+    }
+
+    .bauthor-content {
+        padding: 80px 90px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .bauthor-content h6 {
+        color: var(--pcolor);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 15px;
+        margin-bottom: 12px;
+    }
+
+    .bauthor-content h2 {
+        color: white;
+        font-size: clamp(26px, 3vw, 36px);
+        margin-bottom: 20px;
+        line-height: 1.3;
+    }
+
+    .bauthor-content p {
+        color: rgba(255,255,255,0.75);
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+        max-width: 460px;
+    }
+
+    .bauthor-name {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .bauthor-name img {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--pcolor);
+    }
+
+    .bauthor-name div h4 {
+        color: white;
+        font-size: 16px;
+    }
+
+    .bauthor-name div span {
+        color: rgba(255,255,255,0.6);
+        font-size: 13px;
+    }
+
+    /* ===================== 6. NEWSLETTER CTA ===================== */
+    .bnews-section {
+        padding: 70px 100px;
+        background: var(--pcolor);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .bnews-text h2 {
+        color: white;
+        font-size: clamp(24px, 3vw, 34px);
+        margin-bottom: 10px;
+    }
+
+    .bnews-text p {
+        color: rgba(255,255,255,0.9);
+        font-size: 15px;
+        max-width: 460px;
+    }
+
+    .bnews-form {
+        display: flex;
+        gap: 10px;
+        max-width: 420px;
+        width: 100%;
+    }
+
+    .bnews-form input {
+        width: 100%;
+        padding: 18px 20px;
+        border: none;
+        font-size: 14px;
+        background: black;
+        color: white;
+    }
+
+    .bnews-form input:focus {
+        outline: none;
+    }
+
+    .bnews-form button {
+        padding: 18px 28px;
+        background: black;
+        color: white;
+        border: 1px solid black;
+        text-transform: uppercase;
+        font-size: 14px;
+        cursor: pointer;
+        transition: .5s ease;
+    }
+
+    .bnews-form button:hover {
+        background: white;
+        color: var(--pcolor);
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1000px) {
+        .bfeature-section, .bgrid-section, .bcat-section { padding: 60px 30px; }
+        .bfeature-card { grid-template-columns: 1fr; }
+        .bfeature-img { min-height: 260px; }
+        .bgrid { grid-template-columns: 1fr; }
+        .bcat-grid { grid-template-columns: repeat(2, 1fr); }
+        .bauthor-section { grid-template-columns: 1fr; }
+        .bauthor-img { min-height: 260px; }
+        .bauthor-content { padding: 50px 30px; }
+        .bnews-section { padding: 50px 30px; flex-direction: column; text-align: center; }
+        .bnews-form { max-width: 100%; }
+    }
+</style>
+
+<div class="blog-page">
+
+    <!-- ===================== SECTION 1: PAGE BANNER ===================== -->
+    <section class="bpage-banner">
+        <h6>Insights & Updates</h6>
+        <h1>Our ERP Blog</h1>
+        <div class="bpage-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <p>Blog</p>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION 2: FEATURED POST ===================== -->
+    <section class="bfeature-section">
+        <div class="bfeature-card">
+            <div class="bfeature-img"></div>
+
+            <div class="bfeature-content">
+                <div class="bfeature-tag">Featured</div>
+                <h2>How Cloud-Based ERP Is Reshaping Mid-Size Manufacturing</h2>
+                <p>A look at how moving core operations to the cloud helps growing manufacturers cut downtime, unify data across plants, and scale without adding overhead.</p>
+
+                <div class="bfeature-meta">
+                    <div><i class="fa-regular fa-calendar"></i> July 12, 2026</div>
+                    <div><i class="fa-regular fa-user"></i> Admin Team</div>
+                    <div><i class="fa-regular fa-comment"></i> 8 Comments</div>
+                </div>
+
+                <a href="#" class="bfeature-btn">Read Full Story <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION 3: BLOG GRID ===================== -->
+    <section class="bgrid-section">
+        <div class="bgrid-head">
+            <h6>Latest Articles</h6>
+            <h2>Recent Blog Posts</h2>
+        </div>
+
+        <div class="bgrid">
+            <div class="bcard">
+                <div class="bcard-img">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop" alt="Data analytics dashboard on screen">
+                </div>
+                <div class="bcard-body">
+                    <div class="bcard-date"><i class="fa-regular fa-calendar"></i> July 08, 2026</div>
+                    <h3>Turning Raw Data Into Business Decisions</h3>
+                    <p>Why real-time analytics modules are becoming the backbone of ERP-driven decision making.</p>
+                    <a href="#" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="bcard">
+                <div class="bcard-img">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop" alt="Team collaborating on project workflow">
+                </div>
+                <div class="bcard-body">
+                    <div class="bcard-date"><i class="fa-regular fa-calendar"></i> June 29, 2026</div>
+                    <h3>Automating Workflows Across Departments</h3>
+                    <p>A practical guide to connecting finance, HR, and inventory teams through one workflow engine.</p>
+                    <a href="#" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="bcard">
+                <div class="bcard-img">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop" alt="Cybersecurity lock icon on laptop screen">
+                </div>
+                <div class="bcard-body">
+                    <div class="bcard-date"><i class="fa-regular fa-calendar"></i> June 20, 2026</div>
+                    <h3>Securing Enterprise Data In A Hybrid Cloud</h3>
+                    <p>Key practices for keeping ERP data safe as more companies split operations between cloud and on-premise.</p>
+                    <a href="#" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION 4: CATEGORIES ===================== -->
+    <section class="bcat-section">
+        <div class="bcat-grid">
+            <a href="#" class="bcat-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h4>Finance</h4>
+                <span>12 Posts</span>
+            </a>
+
+            <a href="#" class="bcat-card">
+                <i class="fa-solid fa-cloud"></i>
+                <h4>Cloud</h4>
+                <span>9 Posts</span>
+            </a>
+
+            <a href="#" class="bcat-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h4>Security</h4>
+                <span>7 Posts</span>
+            </a>
+
+            <a href="#" class="bcat-card">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <h4>Inventory</h4>
+                <span>10 Posts</span>
+            </a>
+
+            <a href="#" class="bcat-card">
+                <i class="fa-solid fa-users-gear"></i>
+                <h4>Workforce</h4>
+                <span>6 Posts</span>
+            </a>
+
+            <a href="#" class="bcat-card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h4>Network</h4>
+                <span>5 Posts</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION 5: AUTHOR SPOTLIGHT ===================== -->
+    <section class="bauthor-section">
+        <div class="bauthor-img"></div>
+
+        <div class="bauthor-content">
+            <h6>Contributor Spotlight</h6>
+            <h2>Written By People Who Build ERP Systems Every Day</h2>
+            <p>Our blog is put together by the same consultants and engineers who implement ERP systems for our clients, so every article comes from real project experience rather than theory.</p>
+
+            <div class="bauthor-name">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=200&auto=format&fit=crop" alt="Lead consultant profile photo">
+                <div>
+                    <h4>Divya Ramesh</h4>
+                    <span>Lead ERP Consultant</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION 6: NEWSLETTER CTA ===================== -->
+    <section class="bnews-section">
+        <div class="bnews-text">
+            <h2>Get New Posts In Your Inbox</h2>
+            <p>Subscribe to receive our latest ERP articles and industry updates once a week.</p>
+        </div>
+
+        <div class="bnews-form">
+            <input type="email" placeholder="Enter your email">
+            <button type="submit">Subscribe</button>
+        </div>
+    </section>
+
+</div>

@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,-50..200" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #050505;
+        }
+
+
+        /* ================================
+   LOGIN PAGE
+================================ */
+
+        .login-page {
+            width: 100%;
+            min-height: 100vh;
+
+            position: relative;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.96) 0%,
+                    rgba(0, 0, 0, 0.82) 45%,
+                    rgba(0, 0, 0, 0.9) 100%),
+                url("./src/login-bg.webp");
+
+            background-size: cover;
+            background-position: center;
+
+            overflow: hidden;
+        }
+
+
+        /* OVERLAY */
+
+        .login-overlay {
+            position: absolute;
+            inset: 0;
+
+            background:
+                radial-gradient(circle at 20% 50%,
+                    rgba(242, 24, 43, 0.08),
+                    transparent 30%);
+
+            pointer-events: none;
+        }
+
+
+        /* DECORATION */
+
+        .login-decoration {
+            position: absolute;
+
+            border: 1px solid rgba(242, 24, 43, 0.12);
+
+            transform: rotate(45deg);
+
+            pointer-events: none;
+        }
+
+        .decoration-1 {
+            width: 400px;
+            height: 400px;
+
+            left: -200px;
+            bottom: -200px;
+        }
+
+        .decoration-2 {
+            width: 300px;
+            height: 300px;
+
+            right: -150px;
+            top: -150px;
+        }
+
+
+        /* CONTAINER */
+
+        .login-container {
+            width: 100%;
+            min-height: 100vh;
+
+            max-width: 1500px;
+
+            margin: auto;
+            padding: 45px 7%;
+
+            position: relative;
+            z-index: 2;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(400px, 1fr) minmax(400px, 520px);
+
+            align-items: center;
+
+            gap: 80px;
+        }
+
+
+        /* ================================
+   LEFT
+================================ */
+
+        .login-left {
+            height: 100%;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: space-between;
+        }
+
+
+        /* LOGO */
+
+        .login-logo {
+            width: fit-content;
+        }
+
+        .login-logo img {
+            width: 145px;
+            display: block;
+        }
+
+
+        /* CONTENT */
+
+        .login-left-content {
+            margin: auto 0;
+
+            max-width: 700px;
+        }
+
+
+        /* TAG */
+
+        .login-tag {
+            width: fit-content;
+
+            padding: 9px 15px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            border: 1px solid rgba(242, 24, 43, 0.4);
+
+            background: rgba(242, 24, 43, 0.07);
+
+            border-radius: 5px;
+
+            color: #f2182b;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 25px;
+        }
+
+        .login-tag span {
+            font-size: 18px;
+        }
+
+
+        /* HEADING */
+
+        .login-left h1 {
+            color: #ffffff;
+
+            font-size: clamp(40px, 5vw, 65px);
+
+            line-height: 1.18;
+
+            font-weight: 700;
+
+            margin-bottom: 22px;
+        }
+
+        .login-left h1 span {
+            color: #f2182b;
+        }
+
+
+        /* DESCRIPTION */
+
+        .login-left-content>p {
+            max-width: 620px;
+
+            color: #aaa;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            margin-bottom: 40px;
+        }
+
+
+        /* FEATURES */
+
+        .login-features {
+            display: flex;
+
+            gap: 30px;
+        }
+
+        .login-feature {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 12px;
+
+            max-width: 210px;
+        }
+
+        .feature-icon {
+            min-width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(242, 24, 43, 0.1);
+
+            border: 1px solid rgba(242, 24, 43, 0.3);
+
+            border-radius: 5px;
+        }
+
+        .feature-icon span {
+            color: #f2182b;
+
+            font-size: 21px;
+        }
+
+        .login-feature h3 {
+            color: white;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+        }
+
+        .login-feature p {
+            color: #777;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+
+        /* ================================
+   LOGIN RIGHT
+================================ */
+
+        .login-right {
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        /* FORM BOX */
+
+        .login-form-box {
+            width: 100%;
+
+            padding: 45px;
+
+            position: relative;
+
+            background:
+                linear-gradient(145deg,
+                    rgba(30, 30, 30, 0.96),
+                    rgba(10, 10, 10, 0.98));
+
+            border: 1px solid #303030;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.55);
+
+            border-top: 2px solid #f2182b;
+        }
+
+
+        /* TOP ICON */
+
+        .form-top-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #f2182b;
+
+            border-radius: 8px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 8px 25px rgba(242, 24, 43, 0.25);
+        }
+
+        .form-top-icon span {
+            color: white;
+
+            font-size: 30px;
+        }
+
+
+        /* FORM HEADING */
+
+        .form-heading {
+            margin-bottom: 22px;
+        }
+
+        .form-heading>p {
+            color: #f2182b;
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+        }
+
+        .form-heading h2 {
+            color: white;
+
+            font-size: clamp(25px, 3vw, 32px);
+
+            margin-bottom: 8px;
+        }
+
+        .form-heading>span {
+            color: #777;
+
+            font-size: 13px;
+        }
+
+        .log-topwrap {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+
+        @media (max-width:500px) {
+            .form-top-icon {
+                display: none;
+            }
+        }
+
+        /* ================================
+   INPUT
+================================ */
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+
+            color: #ddd;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            margin-bottom: 8px;
+        }
+
+        .input-box {
+            height: 55px;
+
+            display: flex;
+
+            align-items: center;
+
+            position: relative;
+
+            background: #111;
+
+            border: 1px solid #333;
+
+            border-radius: 5px;
+
+            transition: 0.3s;
+        }
+
+        .input-box:focus-within {
+            border-color: #f2182b;
+
+            box-shadow:
+                0 0 0 3px rgba(242, 24, 43, 0.06);
+        }
+
+        .input-icon {
+            margin-left: 16px;
+
+            color: #666;
+
+            font-size: 20px !important;
+        }
+
+        .input-box:focus-within .input-icon {
+            color: #f2182b;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 100%;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            padding: 0 15px;
+        }
+
+        .input-box input::placeholder {
+            color: #555;
+        }
+
+
+        /* PASSWORD EYE */
+
+        .password-eye {
+            margin-right: 15px;
+
+            color: #666;
+
+            cursor: pointer;
+
+            font-size: 20px !important;
+
+            user-select: none;
+
+            transition: 0.3s;
+        }
+
+        .password-eye:hover {
+            color: #f2182b;
+        }
+
+
+        /* ================================
+   CUSTOM SELECT
+================================ */
+
+        .custom-select {
+            width: 100%;
+
+            position: relative;
+
+            user-select: none;
+        }
+
+
+        /* SELECTED */
+
+        .select-selected {
+            height: 55px;
+
+            padding: 0 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            background: #111;
+
+            border: 1px solid #333;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .custom-select.active .select-selected {
+            border-color: #f2182b;
+
+            box-shadow:
+                0 0 0 3px rgba(242, 24, 43, 0.06);
+        }
+
+        .selected-content {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #666;
+
+            font-size: 13px;
+        }
+
+        .selected-content>span:first-child {
+            font-size: 20px;
+
+            transition: 0.3s;
+        }
+
+        .custom-select.active .selected-content>span:first-child {
+            color: #f2182b;
+        }
+
+        .select-arrow {
+            color: #666;
+
+            transition: 0.3s;
+        }
+
+        .custom-select.active .select-arrow {
+            transform: rotate(180deg);
+
+            color: #f2182b;
+        }
+
+
+        /* OPTIONS */
+
+        .select-options {
+            width: 100%;
+
+            position: absolute;
+
+            left: 0;
+
+            top: calc(100% + 7px);
+
+            padding: 7px;
+
+            background: #111;
+
+            border: 1px solid #333;
+
+            border-radius: 6px;
+
+            z-index: 100;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transform: translateY(-8px);
+
+            transition: 0.25s;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .custom-select.active .select-options {
+            opacity: 1;
+
+            visibility: visible;
+
+            transform: translateY(0);
+        }
+
+
+        /* OPTION */
+
+        .select-option {
+            padding: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            cursor: pointer;
+
+            border-radius: 5px;
+
+            transition: 0.25s;
+        }
+
+        .select-option:hover {
+            background: rgba(242, 24, 43, 0.09);
+        }
+
+        .role-option-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(242, 24, 43, 0.08);
+
+            border: 1px solid rgba(242, 24, 43, 0.2);
+
+            border-radius: 5px;
+        }
+
+        .role-option-icon span {
+            color: #f2182b;
+
+            font-size: 21px;
+        }
+
+        .select-option h4 {
+            color: #ddd;
+
+            font-size: 13px;
+
+            margin-bottom: 2px;
+        }
+
+        .select-option p {
+            color: #666;
+
+            font-size: 10px;
+        }
+
+
+        /* ERROR */
+
+        .error {
+            display: block;
+
+            color: #f2182b;
+
+            font-size: 11px;
+
+            margin-top: 5px;
+
+            min-height: 5px;
+        }
+
+
+        /* ================================
+   OPTIONS
+================================ */
+
+        .login-options {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin: 5px 0 25px;
+        }
+
+
+        /* REMEMBER */
+
+        .remember {
+            display: flex !important;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #888 !important;
+
+            cursor: pointer;
+
+            margin: 0 !important;
+
+            font-size: 12px !important;
+        }
+
+        .remember input {
+            display: none;
+        }
+
+        .checkmark {
+            width: 17px;
+            height: 17px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid #444;
+
+            border-radius: 3px;
+
+            background: #111;
+        }
+
+        .remember input:checked+.checkmark {
+            background: #f2182b;
+
+            border-color: #f2182b;
+        }
+
+        .remember input:checked+.checkmark::after {
+            content: "✓";
+
+            color: white;
+
+            font-size: 11px;
+        }
+
+        .login-options a {
+            color: #f2182b;
+
+            text-decoration: none;
+
+            font-size: 12px;
+        }
+
+
+        /* ================================
+   LOGIN BUTTON
+================================ */
+
+        .login-btn {
+            width: 100%;
+            height: 57px;
+
+            border: none;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 10px;
+
+            background: #f2182b;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: 0.35s;
+        }
+
+        .login-btn span {
+            font-size: 20px;
+
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #d80e22;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 30px rgba(242, 24, 43, 0.25);
+        }
+
+        .login-btn:hover span {
+            transform: translateX(5px);
+        }
+
+
+        /* SECURE */
+
+        .secure-text {
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #282828;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 7px;
+
+            color: #555;
+
+            font-size: 10px;
+
+            text-align: center;
+        }
+
+        .secure-text a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 13px;
+            gap: 5px;
+            color: #f2182b;
+        }
+
+        .secure-text a:last-child {
+            color: white;
+        }
+
+        .secure-text a span {
+            font-size: 18px;
+        }
+
+
+
+
+
+        /* ================================
+   RESPONSIVE
+================================ */
+
+        @media (max-width: 1050px) {
+
+            .login-container {
+                grid-template-columns: 1fr 450px;
+
+                gap: 40px;
+
+                padding: 40px;
+            }
+
+            .login-features {
+                flex-direction: column;
+
+                gap: 18px;
+            }
+
+            .login-feature {
+                max-width: 350px;
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .login-container {
+                display: flex;
+
+                flex-direction: column;
+
+                padding: 35px 20px 60px;
+            }
+
+            .login-left {
+                width: 100%;
+            }
+
+            .login-left-content {
+                text-align: center;
+
+                margin-top: 60px;
+            }
+
+            .login-tag {
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+            .login-left-content>p {
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+            .login-features {
+                display: none;
+            }
+
+            .login-right {
+                width: 100%;
+
+                max-width: 520px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .login-container {
+                padding: 25px 15px 40px;
+            }
+
+            .login-logo img {
+                width: 120px;
+            }
+
+            .login-left-content {
+                margin-top: 45px;
+            }
+
+            .login-left h1 {
+                font-size: 35px;
+            }
+
+            .login-left-content>p {
+                font-size: 13px;
+
+                margin-bottom: 25px;
+            }
+
+            .login-form-box {
+                padding: 30px 20px;
+            }
+
+            .login-options {
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <section class="login-page">
+
+        <div class="login-overlay"></div>
+
+        <!-- Decorative Background -->
+        <div class="login-decoration decoration-1"></div>
+        <div class="login-decoration decoration-2"></div>
+
+        <div class="login-container">
+
+            <!-- LEFT SIDE -->
+            <div class="login-left">
+
+                <a href="index.html" class="login-logo">
+                    <img src="./src/logo.webp" alt="Stackly Logo">
+                </a>
+
+                <div class="login-left-content">
+
+                    <div class="login-tag">
+                        <span class="material-symbols-outlined">verified_user</span>
+                        SECURE ERP ACCESS
+                    </div>
+
+                    <h1>
+                        Power Your Business<br>
+                        With <span>Smarter ERP</span>
+                    </h1>
+
+                    <p>
+                        Access your centralized enterprise workspace to manage
+                        operations, finance, teams, and business resources efficiently.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="login-features">
+
+                        <div class="login-feature">
+                            <div class="feature-icon">
+                                <span class="material-symbols-outlined">
+                                    monitoring
+                                </span>
+                            </div>
+
+                            <div>
+                                <h3>Business Insights</h3>
+                                <p>Monitor performance with real-time data.</p>
+                            </div>
+                        </div>
+
+                        <div class="login-feature">
+                            <div class="feature-icon">
+                                <span class="material-symbols-outlined">
+                                    shield_lock
+                                </span>
+                            </div>
+
+                            <div>
+                                <h3>Secure Access</h3>
+                                <p>Protected enterprise-level authentication.</p>
+                            </div>
+                        </div>
+
+                        <div class="login-feature">
+                            <div class="feature-icon">
+                                <span class="material-symbols-outlined">
+                                    hub
+                                </span>
+                            </div>
+
+                            <div>
+                                <h3>Connected Workspace</h3>
+                                <p>Connect your teams and resources in one place.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE LOGIN -->
+            <div class="login-right">
+
+                <div class="login-form-box">
+
+                    <div class="log-topwrap">
+                        <div class="form-top-icon">
+                            <span class="material-symbols-outlined">lock_person</span>
+                        </div>
+
+                        <div class="form-heading">
+                            <p>WELCOME BACK</p>
+                            <h2>Login Account</h2>
+                            <span>
+                                Enter your credentials to access your ERP workspace.
+                            </span>
+                        </div>
+                    </div>
+
+
+                    <form id="loginForm">
+
+                        <!-- EMAIL -->
+                        <div class="input-group">
+
+                            <label for="email">Email Address</label>
+
+                            <div class="input-box">
+
+                                <span class="material-symbols-outlined input-icon">
+                                    mail
+                                </span>
+
+                                <input type="email" id="email" placeholder="Enter your email">
+
+                            </div>
+
+                            <small class="error" id="emailError"></small>
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+                        <div class="input-group">
+
+                            <label for="password">Password</label>
+
+                            <div class="input-box">
+
+                                <span class="material-symbols-outlined input-icon">
+                                    lock
+                                </span>
+
+                                <input type="password" id="password" placeholder="Enter your password">
+
+                                <span class="material-symbols-outlined password-eye" id="passwordEye">
+                                    visibility_off
+                                </span>
+
+                            </div>
+
+                            <small class="error" id="passwordError"></small>
+
+                        </div>
+
+
+                        <!-- CUSTOM ROLE DROPDOWN -->
+                        <div class="input-group">
+
+                            <label>Select Role</label>
+
+                            <div class="custom-select" id="roleSelect">
+
+                                <div class="select-selected">
+
+                                    <div class="selected-content">
+
+                                        <span class="material-symbols-outlined">
+                                            badge
+                                        </span>
+
+                                        <span id="selectedRole">
+                                            Select your role
+                                        </span>
+
+                                    </div>
+
+                                    <span class="material-symbols-outlined select-arrow">
+                                        keyboard_arrow_down
+                                    </span>
+
+                                </div>
+
+
+                                <div class="select-options">
+
+                                    <!-- ADMIN -->
+                                    <div class="select-option" data-value="Admin">
+
+                                        <div class="role-option-icon">
+                                            <span class="material-symbols-outlined">
+                                                admin_panel_settings
+                                            </span>
+                                        </div>
+
+                                        <div>
+                                            <h4>Admin</h4>
+                                            <p>Manage system & operations</p>
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- CLIENT -->
+                                    <div class="select-option" data-value="Client">
+
+                                        <div class="role-option-icon">
+                                            <span class="material-symbols-outlined">
+                                                person
+                                            </span>
+                                        </div>
+
+                                        <div>
+                                            <h4>Client</h4>
+                                            <p>Access client workspace</p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <input type="hidden" id="role">
+
+                            <small class="error" id="roleError"></small>
+
+                        </div>
+
+
+                        <!-- REMEMBER -->
+                        <div class="login-options">
+
+                            <label class="remember">
+
+                                <input type="checkbox">
+
+                                <span class="checkmark"></span>
+
+                                Remember me
+
+                            </label>
+
+                            <a href="#">Forgot Password?</a>
+
+                        </div>
+
+
+                        <!-- LOGIN BUTTON -->
+                        <button type="submit" class="login-btn">
+
+                            LOGIN TO ACCOUNT
+
+                            <span class="material-symbols-outlined">
+                                login
+                            </span>
+
+                        </button>
+
+                    </form>
+
+
+                    <div class="secure-text">
+
+                        <a href="sign.html">Sign Up?</a> <a href="index.html"> <span class="material-symbols-outlined">
+                                home
+                            </span>Back to Home</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+        // ================================
+        // CUSTOM ROLE DROPDOWN
+        // ================================
+
+        const roleSelect = document.querySelector("#roleSelect");
+        const selectSelected = roleSelect.querySelector(".select-selected");
+        const selectOptions = roleSelect.querySelectorAll(".select-option");
+
+        const selectedRole = document.querySelector("#selectedRole");
+        const roleInput = document.querySelector("#role");
+
+
+        // Open / Close dropdown
+
+        selectSelected.addEventListener("click", () => {
+
+            roleSelect.classList.toggle("active");
+
+        });
+
+
+        // Select role
+
+        selectOptions.forEach((option) => {
+
+            option.addEventListener("click", () => {
+
+                const value = option.dataset.value;
+
+                selectedRole.textContent = value;
+
+                selectedRole.style.color = "#fff";
+
+                roleInput.value = value;
+
+                roleSelect.classList.remove("active");
+
+                document.querySelector("#roleError").textContent = "";
+
+            });
+
+        });
+
+
+        // Close when clicking outside
+
+        document.addEventListener("click", (e) => {
+
+            if (!roleSelect.contains(e.target)) {
+
+                roleSelect.classList.remove("active");
+
+            }
+
+        });
+
+
+        // ================================
+        // PASSWORD SHOW / HIDE
+        // ================================
+
+        const password = document.querySelector("#password");
+        const passwordEye = document.querySelector("#passwordEye");
+
+
+        passwordEye.addEventListener("click", () => {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                passwordEye.textContent = "visibility";
+
+            } else {
+
+                password.type = "password";
+
+                passwordEye.textContent = "visibility_off";
+
+            }
+
+        });
+
+
+        // ================================
+        // FORM VALIDATION
+        // ================================
+
+        const loginForm = document.querySelector("#loginForm");
+
+        const email = document.querySelector("#email");
+
+        const emailError = document.querySelector("#emailError");
+        const passwordError = document.querySelector("#passwordError");
+        const roleError = document.querySelector("#roleError");
+
+
+        loginForm.addEventListener("submit", (e) => {
+
+            e.preventDefault();
+
+            let isValid = true;
+
+
+            // Clear old errors
+
+            emailError.textContent = "";
+
+            passwordError.textContent = "";
+
+            roleError.textContent = "";
+
+
+            // EMAIL VALIDATION
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (email.value.trim() === "") {
+
+                emailError.textContent =
+                    "Please enter your email address";
+
+                isValid = false;
+
+            }
+
+            else if (!emailPattern.test(email.value)) {
+
+                emailError.textContent =
+                    "Please enter a valid email address";
+
+                isValid = false;
+
+            }
+
+
+            // PASSWORD VALIDATION
+
+            if (password.value.trim() === "") {
+
+                passwordError.textContent =
+                    "Please enter your password";
+
+                isValid = false;
+
+            }
+
+            else if (password.value.length < 6) {
+
+                passwordError.textContent =
+                    "Password must contain at least 6 characters";
+
+                isValid = false;
+
+            }
+
+
+            // ROLE VALIDATION
+
+            if (roleInput.value === "") {
+
+                roleError.textContent =
+                    "Please select your role";
+
+                isValid = false;
+
+            }
+
+
+            // SUCCESS
+
+            if (isValid) {
+
+                console.log("Email:", email.value);
+
+                console.log("Password:", password.value);
+
+                console.log("Role:", roleInput.value);
+
+
+                // Example redirect based on role
+
+                localStorage.setItem("inputemail",email.value)
+
+                if (roleInput.value === "Admin") {
+
+                    window.location.href = "admin.html";
+
+                }
+
+                else if (roleInput.value === "Client") {
+                    window.location.href = "client.html";
+
+                }
+
+            }
+
+        });
+    </script>
+</body>
+
+</html>

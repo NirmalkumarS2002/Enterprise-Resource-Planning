@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,-50..200" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #050505;
+}
+
+
+/* ===================================
+   SIGNUP PAGE
+=================================== */
+
+.signup-page {
+    width: 100%;
+    min-height: 100vh;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.97) 0%,
+            rgba(0, 0, 0, 0.82) 48%,
+            rgba(0, 0, 0, 0.94) 100%
+        ),
+        url("./src/login-bg.webp");
+
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+}
+
+
+/* OVERLAY */
+
+.signup-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 50%,
+            rgba(242, 24, 43, 0.09),
+            transparent 30%
+        );
+
+    pointer-events: none;
+}
+
+
+/* DECORATION */
+
+.signup-decoration {
+    position: absolute;
+
+    border: 1px solid rgba(242, 24, 43, 0.12);
+
+    transform: rotate(45deg);
+
+    pointer-events: none;
+}
+
+.signup-decoration-1 {
+    width: 450px;
+    height: 450px;
+
+    left: -230px;
+    bottom: -230px;
+}
+
+.signup-decoration-2 {
+    width: 350px;
+    height: 350px;
+
+    right: -180px;
+    top: -180px;
+}
+
+
+/* ===================================
+   CONTAINER
+=================================== */
+
+.signup-container {
+    width: 100%;
+    max-width: 1550px;
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 35px 6%;
+
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(400px, 1fr)
+        minmax(550px, 650px);
+
+    align-items: center;
+
+    gap: 70px;
+}
+
+
+/* ===================================
+   LEFT
+=================================== */
+
+.signup-left {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* LOGO */
+
+.signup-logo {
+    width: fit-content;
+}
+
+.signup-logo img {
+    width: 145px;
+    display: block;
+}
+
+
+/* CONTENT */
+
+.signup-left-content {
+    max-width: 700px;
+
+    margin: auto 0;
+}
+
+
+/* TAG */
+
+.signup-tag {
+    width: fit-content;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 14px;
+
+    color: #f2182b;
+
+    background: rgba(242, 24, 43, 0.07);
+
+    border: 1px solid rgba(242, 24, 43, 0.35);
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 25px;
+}
+
+.signup-tag span {
+    font-size: 19px;
+}
+
+
+/* HEADING */
+
+.signup-left h1 {
+    color: white;
+
+    font-size: clamp(42px, 5vw, 68px);
+
+    line-height: 1.15;
+
+    font-weight: 700;
+
+    margin-bottom: 22px;
+}
+
+.signup-left h1 span {
+    color: #f2182b;
+}
+
+
+/* DESCRIPTION */
+
+.signup-left-content > p {
+    max-width: 620px;
+
+    color: #999;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 38px;
+}
+
+
+/* FEATURES */
+
+.signup-features {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.signup-feature {
+    max-width: 500px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+/* FEATURE ICON */
+
+.signup-feature-icon {
+    min-width: 48px;
+    height: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(242, 24, 43, 0.08);
+
+    border: 1px solid rgba(242, 24, 43, 0.25);
+
+    border-radius: 6px;
+}
+
+.signup-feature-icon span {
+    color: #f2182b;
+
+    font-size: 23px;
+}
+
+.signup-feature h3 {
+    color: #eee;
+
+    font-size: 14px;
+
+    margin-bottom: 3px;
+}
+
+.signup-feature p {
+    color: #777;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* ===================================
+   RIGHT SIDE
+=================================== */
+
+.signup-right {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+}
+
+
+/* FORM BOX */
+
+.signup-form-box {
+    width: 100%;
+
+    padding: 35px 40px;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 30, 30, 0.97),
+            rgba(9, 9, 9, 0.98)
+        );
+
+    border: 1px solid #303030;
+    border-top: 2px solid #f2182b;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+
+/* ===================================
+   FORM HEADER
+=================================== */
+
+.signup-form-header {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 28px;
+}
+
+
+/* ICON */
+
+.signup-top-icon {
+    min-width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #f2182b;
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 8px 25px rgba(242, 24, 43, 0.25);
+}
+
+.signup-top-icon span {
+    color: white;
+
+    font-size: 29px;
+}
+
+
+/* SMALL TITLE */
+
+.signup-small-title {
+    color: #f2182b;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 3px;
+}
+
+.signup-form-header h2 {
+    color: white;
+
+    font-size: clamp(24px, 3vw, 30px);
+
+    line-height: 1.3;
+
+    margin-bottom: 3px;
+}
+
+.signup-subtitle {
+    color: #777;
+
+    font-size: 11px;
+}
+
+
+/* ===================================
+   FORM ROW
+=================================== */
+
+.signup-form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+
+/* ===================================
+   INPUT GROUP
+=================================== */
+
+.signup-input-group {
+    margin-bottom: 17px;
+
+    position: relative;
+}
+
+.signup-input-group > label {
+    display: block;
+
+    color: #ccc;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    margin-bottom: 7px;
+}
+
+
+/* INPUT BOX */
+
+.signup-input-box {
+    width: 100%;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    background: #101010;
+
+    border: 1px solid #333;
+
+    border-radius: 5px;
+
+    transition: 0.3s;
+}
+
+.signup-input-box:focus-within {
+    border-color: #f2182b;
+
+    box-shadow:
+        0 0 0 3px rgba(242, 24, 43, 0.06);
+}
+
+
+/* ICON */
+
+.signup-input-box > span:first-child {
+    margin-left: 14px;
+
+    color: #666;
+
+    font-size: 19px;
+
+    transition: 0.3s;
+}
+
+.signup-input-box:focus-within > span:first-child {
+    color: #f2182b;
+}
+
+
+/* INPUT */
+
+.signup-input-box input {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 13px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 12px;
+}
+
+.signup-input-box input::placeholder {
+    color: #555;
+}
+
+
+/* REMOVE NUMBER ARROWS */
+
+.signup-input-box input::-webkit-outer-spin-button,
+.signup-input-box input::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+
+/* ===================================
+   PASSWORD EYE
+=================================== */
+
+.signup-eye {
+    margin-right: 14px !important;
+    margin-left: 0 !important;
+
+    color: #666 !important;
+
+    font-size: 19px !important;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition: 0.3s;
+}
+
+.signup-eye:hover {
+    color: #f2182b !important;
+}
+
+
+/* ===================================
+   CUSTOM ROLE DROPDOWN
+=================================== */
+
+.signup-custom-select {
+    width: 100%;
+
+    position: relative;
+
+    user-select: none;
+}
+
+
+/* SELECTED */
+
+.signup-select-selected {
+    width: 100%;
+    height: 52px;
+
+    padding: 0 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #101010;
+
+    border: 1px solid #333;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.signup-custom-select.active
+.signup-select-selected {
+    border-color: #f2182b;
+
+    box-shadow:
+        0 0 0 3px rgba(242, 24, 43, 0.06);
+}
+
+
+/* SELECTED CONTENT */
+
+.signup-selected-content {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #666;
+
+    font-size: 12px;
+}
+
+.signup-selected-content > span:first-child {
+    font-size: 19px;
+}
+
+.signup-custom-select.active
+.signup-selected-content > span:first-child {
+    color: #f2182b;
+}
+
+
+/* ARROW */
+
+.signup-select-arrow {
+    color: #666;
+
+    font-size: 21px;
+
+    transition: 0.3s;
+}
+
+.signup-custom-select.active
+.signup-select-arrow {
+    color: #f2182b;
+
+    transform: rotate(180deg);
+}
+
+
+/* ===================================
+   DROPDOWN OPTIONS
+=================================== */
+
+.signup-select-options {
+    width: 100%;
+
+    padding: 6px;
+
+    position: absolute;
+
+    left: 0;
+    top: calc(100% + 6px);
+
+    z-index: 100;
+
+    background: #111;
+
+    border: 1px solid #333;
+
+    border-radius: 6px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-7px);
+
+    transition: 0.25s;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+.signup-custom-select.active
+.signup-select-options {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* OPTION */
+
+.signup-select-option {
+    padding: 10px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.signup-select-option:hover {
+    background: rgba(242, 24, 43, 0.1);
+}
+
+
+/* ROLE ICON */
+
+.signup-role-icon {
+    min-width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(242, 24, 43, 0.08);
+
+    border: 1px solid rgba(242, 24, 43, 0.2);
+
+    border-radius: 5px;
+}
+
+.signup-role-icon span {
+    color: #f2182b;
+
+    font-size: 20px;
+}
+
+.signup-select-option h4 {
+    color: #ddd;
+
+    font-size: 12px;
+
+    margin-bottom: 2px;
+}
+
+.signup-select-option p {
+    color: #666;
+
+    font-size: 9px;
+}
+
+
+/* ===================================
+   ERROR
+=================================== */
+
+.signup-error {
+    min-height: 5px;
+
+    display: block;
+
+    color: #f2182b;
+
+    font-size: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* ERROR BORDER */
+
+.signup-input-box.input-error,
+.signup-select-selected.input-error {
+    border-color: #f2182b;
+}
+
+
+/* ===================================
+   TERMS
+=================================== */
+
+.signup-terms {
+    margin: 0 0 20px;
+}
+
+.signup-terms label {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    cursor: pointer;
+}
+
+.signup-terms input {
+    display: none;
+}
+
+
+/* CUSTOM CHECKBOX */
+
+.signup-checkmark {
+    min-width: 17px;
+    height: 17px;
+
+    margin-top: 1px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #111;
+
+    border: 1px solid #444;
+
+    border-radius: 3px;
+}
+
+.signup-terms input:checked
++ .signup-checkmark {
+    background: #f2182b;
+
+    border-color: #f2182b;
+}
+
+.signup-terms input:checked
++ .signup-checkmark::after {
+    content: "✓";
+
+    color: white;
+
+    font-size: 11px;
+}
+
+.signup-terms label > span:last-child {
+    color: #777;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+}
+
+.signup-terms a {
+    color: #f2182b;
+
+    text-decoration: none;
+}
+
+
+/* ===================================
+   BUTTON
+=================================== */
+
+.signup-btn {
+    width: 100%;
+    height: 55px;
+
+    border: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    background: #f2182b;
+
+    color: white;
+
+    border-radius: 5px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.35s;
+}
+
+.signup-btn span {
+    font-size: 19px;
+
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    background: #d90e22;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(242, 24, 43, 0.25);
+}
+
+.signup-btn:hover span {
+    transform: translateX(5px);
+}
+
+
+/* ===================================
+   LOGIN LINK
+=================================== */
+
+.signup-login-link {
+    margin-top: 18px;
+
+    color: #777;
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+.signup-login-link a {
+    color: #f2182b;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    margin-left: 3px;
+}
+
+.signup-login-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===================================
+   SECURE
+=================================== */
+
+.signup-secure {
+    margin-top: 20px;
+
+    padding-top: 17px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+
+    border-top: 1px solid #282828;
+
+    color: #555;
+
+    font-size: 9px;
+
+    text-align: center;
+}
+
+.signup-secure span {
+    color: #666;
+
+    font-size: 15px;
+}
+
+
+/* ===================================
+   RESPONSIVE - TABLET
+=================================== */
+
+@media (max-width: 1100px) {
+
+    .signup-container {
+        grid-template-columns:
+            1fr
+            minmax(500px, 600px);
+
+        gap: 40px;
+
+        padding: 35px;
+    }
+
+    .signup-left h1 {
+        font-size: 45px;
+    }
+
+}
+
+
+/* ===================================
+   RESPONSIVE - 900PX
+=================================== */
+
+@media (max-width: 900px) {
+
+    .signup-container {
+        display: flex;
+
+        flex-direction: column;
+
+        padding: 30px 20px 60px;
+    }
+
+    .signup-left {
+        width: 100%;
+    }
+
+    .signup-left-content {
+        text-align: center;
+
+        margin-top: 50px;
+    }
+
+    .signup-tag {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .signup-left-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .signup-features {
+        display: none;
+    }
+
+    .signup-right {
+        max-width: 650px;
+    }
+
+}
+
+
+/* ===================================
+   RESPONSIVE - MOBILE
+=================================== */
+
+@media (max-width: 600px) {
+
+    .signup-container {
+        padding: 25px 15px 40px;
+    }
+
+    .signup-logo img {
+        width: 120px;
+    }
+
+    .signup-left-content {
+        margin-top: 40px;
+    }
+
+    .signup-left h1 {
+        font-size: 34px;
+    }
+
+    .signup-left-content > p {
+        font-size: 12px;
+
+        margin-bottom: 25px;
+    }
+
+    .signup-form-box {
+        padding: 28px 20px;
+    }
+
+    .signup-form-row {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+    .signup-form-header {
+        align-items: flex-start;
+    }
+
+    .signup-top-icon {
+        min-width: 50px;
+        height: 50px;
+    }
+
+    .signup-form-header h2 {
+        font-size: 23px;
+    }
+
+}
+
+
+/* ===================================
+   SMALL MOBILE
+=================================== */
+
+@media (max-width: 400px) {
+
+    .signup-form-box {
+        padding: 25px 15px;
+    }
+
+    .signup-left h1 {
+        font-size: 30px;
+    }
+
+    .signup-form-header {
+        gap: 12px;
+    }
+
+    .signup-subtitle {
+        font-size: 10px;
+    }
+
+}
+    </style>
+</head>
+
+<body>
+<section class="signup-page">
+
+    <div class="signup-overlay"></div>
+
+    <div class="signup-decoration signup-decoration-1"></div>
+    <div class="signup-decoration signup-decoration-2"></div>
+
+    <div class="signup-container">
+
+        <!-- =========================
+             LEFT CONTENT
+        ========================== -->
+        <div class="signup-left">
+
+            <a href="index.html" class="signup-logo">
+                <img src="./src/logo.webp" alt="Stackly Logo">
+            </a>
+
+            <div class="signup-left-content">
+
+                <div class="signup-tag">
+                    <span class="material-symbols-outlined">
+                        corporate_fare
+                    </span>
+                    ENTERPRISE RESOURCE PLATFORM
+                </div>
+
+                <h1>
+                    Build a Smarter<br>
+                    <span>Connected Business.</span>
+                </h1>
+
+                <p>
+                    Create your enterprise account and access a centralized
+                    platform designed to simplify operations, connect teams,
+                    and accelerate business growth.
+                </p>
+
+                <!-- FEATURES -->
+                <div class="signup-features">
+
+                    <div class="signup-feature">
+
+                        <div class="signup-feature-icon">
+                            <span class="material-symbols-outlined">
+                                monitoring
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3>Real-Time Insights</h3>
+                            <p>
+                                Track business performance and make
+                                smarter decisions with live data.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="signup-feature">
+
+                        <div class="signup-feature-icon">
+                            <span class="material-symbols-outlined">
+                                groups
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3>Connected Teams</h3>
+                            <p>
+                                Bring your workforce, workflows and
+                                resources together in one platform.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="signup-feature">
+
+                        <div class="signup-feature-icon">
+                            <span class="material-symbols-outlined">
+                                shield_lock
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3>Enterprise Security</h3>
+                            <p>
+                                Secure access designed to protect
+                                your critical business information.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             RIGHT FORM
+        ========================== -->
+        <div class="signup-right">
+
+            <div class="signup-form-box">
+
+                <div class="signup-form-header">
+
+                    <div class="signup-top-icon">
+                        <span class="material-symbols-outlined">
+                            person_add
+                        </span>
+                    </div>
+
+                    <div>
+                        <p class="signup-small-title">
+                            GET STARTED
+                        </p>
+
+                        <h2>Create Your Account</h2>
+
+                        <span class="signup-subtitle">
+                            Enter your details to access the ERP workspace.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <form id="signupForm">
+
+
+                    <!-- NAME + EMAIL -->
+
+                    <div class="signup-form-row">
+
+                        <!-- NAME -->
+                        <div class="signup-input-group">
+
+                            <label for="signupName">
+                                Full Name
+                            </label>
+
+                            <div class="signup-input-box">
+
+                                <span class="material-symbols-outlined">
+                                    person
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="signupName"
+                                    placeholder="Enter full name"
+                                    autocomplete="name"
+                                >
+
+                            </div>
+
+                            <small
+                                class="signup-error"
+                                id="nameError"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+                        <div class="signup-input-group">
+
+                            <label for="signupEmail">
+                                Email Address
+                            </label>
+
+                            <div class="signup-input-box">
+
+                                <span class="material-symbols-outlined">
+                                    mail
+                                </span>
+
+                                <input
+                                    type="email"
+                                    id="signupEmail"
+                                    placeholder="Enter email"
+                                    autocomplete="email"
+                                >
+
+                            </div>
+
+                            <small
+                                class="signup-error"
+                                id="emailError"
+                            ></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MOBILE + ROLE -->
+
+                    <div class="signup-form-row">
+
+                        <!-- MOBILE -->
+                        <div class="signup-input-group">
+
+                            <label for="signupMobile">
+                                Mobile Number
+                            </label>
+
+                            <div class="signup-input-box">
+
+                                <span class="material-symbols-outlined">
+                                    call
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="signupMobile"
+                                    maxlength="10"
+                                    placeholder="Enter mobile number"
+                                    autocomplete="tel"
+                                >
+
+                            </div>
+
+                            <small
+                                class="signup-error"
+                                id="mobileError"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- CUSTOM ROLE -->
+                        <div class="signup-input-group">
+
+                            <label>
+                                Select Role
+                            </label>
+
+                            <div
+                                class="signup-custom-select"
+                                id="signupRoleSelect"
+                            >
+
+                                <!-- SELECTED -->
+                                <div class="signup-select-selected">
+
+                                    <div class="signup-selected-content">
+
+                                        <span class="material-symbols-outlined">
+                                            badge
+                                        </span>
+
+                                        <span id="signupSelectedRole">
+                                            Select your role
+                                        </span>
+
+                                    </div>
+
+                                    <span
+                                        class="material-symbols-outlined signup-select-arrow"
+                                    >
+                                        keyboard_arrow_down
+                                    </span>
+
+                                </div>
+
+
+                                <!-- OPTIONS -->
+                                <div class="signup-select-options">
+
+                                    <!-- ADMIN -->
+                                    <div
+                                        class="signup-select-option"
+                                        data-value="Admin"
+                                    >
+
+                                        <div class="signup-role-icon">
+
+                                            <span class="material-symbols-outlined">
+                                                admin_panel_settings
+                                            </span>
+
+                                        </div>
+
+                                        <div>
+                                            <h4>Admin</h4>
+                                            <p>
+                                                Manage system & operations
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- CLIENT -->
+                                    <div
+                                        class="signup-select-option"
+                                        data-value="Client"
+                                    >
+
+                                        <div class="signup-role-icon">
+
+                                            <span class="material-symbols-outlined">
+                                                person
+                                            </span>
+
+                                        </div>
+
+                                        <div>
+                                            <h4>Client</h4>
+                                            <p>
+                                                Access client workspace
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <input
+                                type="hidden"
+                                id="signupRole"
+                            >
+
+                            <small
+                                class="signup-error"
+                                id="roleError"
+                            ></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD + CONFIRM -->
+
+                    <div class="signup-form-row">
+
+                        <!-- PASSWORD -->
+                        <div class="signup-input-group">
+
+                            <label for="signupPassword">
+                                Password
+                            </label>
+
+                            <div class="signup-input-box">
+
+                                <span class="material-symbols-outlined">
+                                    lock
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="signupPassword"
+                                    placeholder="Create password"
+                                    autocomplete="new-password"
+                                >
+
+                                <span
+                                    class="material-symbols-outlined signup-eye"
+                                    id="signupPasswordEye"
+                                >
+                                    visibility_off
+                                </span>
+
+                            </div>
+
+                            <small
+                                class="signup-error"
+                                id="passwordError"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- CONFIRM PASSWORD -->
+                        <div class="signup-input-group">
+
+                            <label for="confirmPassword">
+                                Confirm Password
+                            </label>
+
+                            <div class="signup-input-box">
+
+                                <span class="material-symbols-outlined">
+                                    lock_reset
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    placeholder="Confirm password"
+                                    autocomplete="new-password"
+                                >
+
+                                <span
+                                    class="material-symbols-outlined signup-eye"
+                                    id="confirmPasswordEye"
+                                >
+                                    visibility_off
+                                </span>
+
+                            </div>
+
+                            <small
+                                class="signup-error"
+                                id="confirmError"
+                            ></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+
+                    <div class="signup-terms">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="signupTerms"
+                            >
+
+                            <span class="signup-checkmark"></span>
+
+                            <span>
+                                I agree to the
+                                <a href="#">Terms & Conditions</a>
+                                and
+                                <a href="#">Privacy Policy</a>
+                            </span>
+
+                        </label>
+
+                        <small
+                            class="signup-error"
+                            id="termsError"
+                        ></small>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="signup-btn"
+                    >
+
+                        CREATE ACCOUNT
+
+                        <span class="material-symbols-outlined">
+                            arrow_forward
+                        </span>
+
+                    </button>
+
+
+                    <!-- LOGIN LINK -->
+
+                    <div class="signup-login-link">
+
+                        Already have an account?
+
+                        <a href="login.html">
+                            Login Now
+                        </a>
+
+                    </div>
+
+                </form>
+
+
+                <!-- SECURE -->
+
+                <div class="signup-secure">
+
+                    <span class="material-symbols-outlined">
+                        encrypted
+                    </span>
+
+                    Your information is protected with enterprise-grade security.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+    // ========================================
+// ELEMENTS
+// ========================================
+
+const signupForm = document.querySelector("#signupForm");
+
+const signupName = document.querySelector("#signupName");
+const signupEmail = document.querySelector("#signupEmail");
+const signupMobile = document.querySelector("#signupMobile");
+
+const signupPassword =
+    document.querySelector("#signupPassword");
+
+const confirmPassword =
+    document.querySelector("#confirmPassword");
+
+const signupTerms =
+    document.querySelector("#signupTerms");
+
+
+// ERRORS
+
+const nameError =
+    document.querySelector("#nameError");
+
+const emailError =
+    document.querySelector("#emailError");
+
+const mobileError =
+    document.querySelector("#mobileError");
+
+const roleError =
+    document.querySelector("#roleError");
+
+const passwordError =
+    document.querySelector("#passwordError");
+
+const confirmError =
+    document.querySelector("#confirmError");
+
+const termsError =
+    document.querySelector("#termsError");
+
+
+
+// ========================================
+// NAME - ONLY LETTERS AND SPACE
+// ========================================
+
+signupName.addEventListener("input", () => {
+
+    signupName.value =
+        signupName.value.replace(/[^A-Za-z\s]/g, "");
+
+});
+
+
+
+// ========================================
+// MOBILE - ONLY NUMBERS
+// ========================================
+
+signupMobile.addEventListener("input", () => {
+
+    signupMobile.value =
+        signupMobile.value.replace(/[^0-9]/g, "");
+
+});
+
+
+
+// ========================================
+// CUSTOM ROLE DROPDOWN
+// ========================================
+
+const signupRoleSelect =
+    document.querySelector("#signupRoleSelect");
+
+const signupSelectSelected =
+    signupRoleSelect.querySelector(
+        ".signup-select-selected"
+    );
+
+const signupSelectOptions =
+    signupRoleSelect.querySelectorAll(
+        ".signup-select-option"
+    );
+
+const signupSelectedRole =
+    document.querySelector("#signupSelectedRole");
+
+const signupRole =
+    document.querySelector("#signupRole");
+
+
+
+// OPEN / CLOSE
+
+signupSelectSelected.addEventListener(
+    "click",
+    () => {
+
+        signupRoleSelect.classList.toggle(
+            "active"
+        );
+
+    }
+);
+
+
+
+// SELECT OPTION
+
+signupSelectOptions.forEach((option) => {
+
+    option.addEventListener("click", () => {
+
+        const value =
+            option.dataset.value;
+
+        signupRole.value =
+            value;
+
+        signupSelectedRole.textContent =
+            value;
+
+        signupSelectedRole.style.color =
+            "#ffffff";
+
+        signupRoleSelect.classList.remove(
+            "active"
+        );
+
+        roleError.textContent = "";
+
+    });
+
+});
+
+
+
+// CLOSE OUTSIDE
+
+document.addEventListener("click", (e) => {
+
+    if (
+        !signupRoleSelect.contains(e.target)
+    ) {
+
+        signupRoleSelect.classList.remove(
+            "active"
+        );
+
+    }
+
+});
+
+
+
+// ========================================
+// PASSWORD SHOW / HIDE FUNCTION
+// ========================================
+
+function passwordToggle(input, icon) {
+
+    icon.addEventListener("click", () => {
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            icon.textContent =
+                "visibility";
+
+        }
+
+        else {
+
+            input.type = "password";
+
+            icon.textContent =
+                "visibility_off";
+
+        }
+
+    });
+
+}
+
+
+
+// PASSWORD
+
+passwordToggle(
+
+    signupPassword,
+
+    document.querySelector(
+        "#signupPasswordEye"
+    )
+
+);
+
+
+// CONFIRM PASSWORD
+
+passwordToggle(
+
+    confirmPassword,
+
+    document.querySelector(
+        "#confirmPasswordEye"
+    )
+
+);
+
+
+
+// ========================================
+// FORM SUBMIT
+// ========================================
+
+signupForm.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    let isValid = true;
+
+
+    // CLEAR OLD ERRORS
+
+    nameError.textContent = "";
+
+    emailError.textContent = "";
+
+    mobileError.textContent = "";
+
+    roleError.textContent = "";
+
+    passwordError.textContent = "";
+
+    confirmError.textContent = "";
+
+    termsError.textContent = "";
+
+
+
+    // ====================================
+    // NAME VALIDATION
+    // ====================================
+
+    if (signupName.value.trim() === "") {
+
+        nameError.textContent =
+            "Please enter your full name";
+
+        isValid = false;
+
+    }
+
+    else if (
+        signupName.value.trim().length < 3
+    ) {
+
+        nameError.textContent =
+            "Name must contain at least 3 characters";
+
+        isValid = false;
+
+    }
+
+
+
+    // ====================================
+    // EMAIL VALIDATION
+    // ====================================
+
+    const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+    if (signupEmail.value.trim() === "") {
+
+        emailError.textContent =
+            "Please enter your email";
+
+        isValid = false;
+
+    }
+
+    else if (
+        !emailPattern.test(
+            signupEmail.value.trim()
+        )
+    ) {
+
+        emailError.textContent =
+            "Please enter a valid email";
+
+        isValid = false;
+
+    }
+
+
+
+    // ====================================
+    // MOBILE VALIDATION
+    // ====================================
+
+    const mobilePattern =
+        /[^0-9]$/;
+
+
+    if (signupMobile.value === "") {
+
+        mobileError.textContent =
+            "Please enter mobile number";
+
+        isValid = false;
+
+    }
+
+    else if (
+        !mobilePattern.test(
+            signupMobile.value
+        )
+    ) {
+
+        mobileError.textContent =
+            "Enter a valid 10 digit mobile number";
+
+        isValid = false;
+
+    }
+
+
+
+    // ====================================
+    // ROLE VALIDATION
+    // ====================================
+
+    if (signupRole.value === "") {
+
+        roleError.textContent =
+            "Please select your role";
+
+        isValid = false;
+
+    }
+
+
+
+    // ====================================
+    // PASSWORD VALIDATION
+    // ====================================
+
+    if (signupPassword.value === "") {
+
+        passwordError.textContent =
+            "Please create a password";
+
+        isValid = false;
+
+    }
+
+    else if (
+        signupPassword.value.length < 6
+    ) {
+
+        passwordError.textContent =
+            "Password must contain at least 6 characters";
+
+        isValid = false;
+
+    }
+
+
+
+    // ====================================
+    // CONFIRM PASSWORD
+    // ====================================
+
+    if (confirmPassword.value === "") {
+
+        confirmError.textContent =
+            "Please confirm your password";
+
+        isValid = false;
+
+    }
+
+    else if (
+        signupPassword.value !==
+        confirmPassword.value
+    ) {
+
+        confirmError.textContent =
+            "Passwords do not match";
+
+        isValid = false;
+
+    }
+
+
+
+    // ====================================
+    // TERMS
+    // ====================================
+
+    if (!signupTerms.checked) {
+
+        termsError.textContent =
+            "Please accept the terms and conditions";
+
+        isValid = false;
+
+    }
+
+
+
+    // ====================================
+    // SUCCESS
+    // ====================================
+
+    if (isValid) {
+
+        console.log(
+            "Name:",
+            signupName.value
+        );
+
+        console.log(
+            "Email:",
+            signupEmail.value
+        );
+
+        console.log(
+            "Mobile:",
+            signupMobile.value
+        );
+
+        console.log(
+            "Role:",
+            signupRole.value
+        );
+
+
+        // SAVE EMAIL FOR LOGIN PAGE
+
+        localStorage.setItem(
+            "userEmail",
+            signupEmail.value
+        );
+
+
+        // REDIRECT
+
+        // window.location.href = "login.html";
+
+        alert(
+            "Account created successfully!"
+        );
+
+    }
+
+});
+</script>
+</body>
+
+</html>
