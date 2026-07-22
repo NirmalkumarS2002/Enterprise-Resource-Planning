@@ -63,6 +63,14 @@ body {
     color: white;
 }
 
+.head-details div a:hover {
+    color: black;
+}
+
+.head-details div:hover span {
+    color: black;
+}
+
 .head-details div span {
     font-size: 20px;
     color: white;
@@ -80,9 +88,19 @@ body {
     color: white;
 }
 
+.head-sotial-icons {
+    display: flex;
+    gap: 10px;
+}
+
 .head-sotial-icons a {
     font-size: 22px;
     color: white;
+    transition: .6s ease;
+}
+
+.head-sotial-icons a:hover {
+    transform: rotate(360deg) scale(1.5);
 }
 
 .head2 {
@@ -104,6 +122,26 @@ body {
     font-size: 17px;
     color: white;
     text-decoration: none;
+    position: relative;
+}
+
+.nav-links a::before {
+    content: "";
+    background: var(--pcolor);
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: -3px;
+    transition: .6s ease;
+}
+
+.nav-links a.active::before {
+    width: 100%;
+}
+
+
+.nav-links a:hover:before {
+    width: 100%;
 }
 
 .head-icons {
@@ -122,21 +160,78 @@ body {
     text-decoration: none;
     border-radius: 7px;
     font-size: 18px;
+
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
 }
+
+.loginbtn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: 0.6s;
+}
+
+.loginbtn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.loginbtn:hover::before {
+    left: 130%;
+}
+
+.loginbtn span {
+    transition: transform 0.4s ease;
+}
+
+.loginbtn:hover span {
+    transform: translateX(5px);
+}
+
+.loginbtn span{
+    font-size: 20px;
+}
+
+/* Click Effect */
+.loginbtn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
 
 .search {
     font-size: 28px;
     color: white;
+    transition: .6s ease
 }
 
 .menu-btn {
     font-size: 28px;
     color: white;
-
+    transition: .6s ease
 }
 
+.search:hover{
+    transform: scale(1.5);
+    color: var(--pcolor);
+}
 
-.loginbtn span {
+.menu-btn:hover{
+    color: var(--pcolor);
+}
+
+.menu-btn .loginbtn span {
     font-size: 20px;
 }
 
@@ -152,13 +247,14 @@ body {
     position: fixed;
     left: 0;
     top: 0;
-    background: white;
+    background: #101315;
     height: 100vh;
-    width: 320px;
+    max-width: 420px;
     padding: 20px;
     overflow-y: auto;
     transition: .6s ease;
-    transform: translateX(-100%);   
+    transform: translateX(-100%);
+
 }
 
 .head-sidebar.active {
@@ -181,6 +277,7 @@ body {
     font-size: 16px;
     line-height: 1.5;
     margin-bottom: 20px;
+    color: white;
 }
 
 .sidelogo {
@@ -190,6 +287,7 @@ body {
 .close-btn {
     font-size: 23px;
     cursor: pointer;
+    color: var(--pcolor);
 }
 
 
@@ -204,6 +302,7 @@ body {
     align-items: center;
     gap: 7px;
     font-size: 16px;
+    color: white;
 }
 
 .side-links {
@@ -216,19 +315,32 @@ body {
     padding-block: 10px;
     font-size: 16px;
     text-decoration: none;
-    border-bottom: 1px solid gray;
-    color: blue;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.5);
+    color: white;
+    padding-left: 10px;
 
+}
+
+.side-links a:hover{
+    background: var(--pcolor);
+    border: 1px solid var(--pcolor);
+    border-bottom: none;
+}
+
+.side-links a.active{
+    background: var(--pcolor);
 }
 
 .sidebar-services p span {
     font-size: 9px;
+    color: var(--pcolor);
 }
 
 .side-serivice-wrap h2,
 .side-details-wrap h2 {
     font-size: 25px;
     margin-bottom: 15px;
+    color: white;
 }
 
 .sidebar-details {
@@ -236,7 +348,6 @@ body {
     flex-direction: column;
     gap: 7px;
     font-size: 15px;
-    margin-bottom: 20px;
 }
 
 .sidebar-details a {
@@ -245,11 +356,18 @@ body {
     gap: 7px;
     text-decoration: none;
     font-size: 16px;
+    color: white;
+    transition: .6s ease;
 
+}
+
+.sidebar-details a:hover{
+    color: var(--pcolor);
 }
 
 .sidebar-details a span {
     font-size: 18px;
+    color: var(--pcolor);
 }
 
 .sidebar-form {
@@ -260,27 +378,46 @@ body {
     font-size: 25px;
     margin-bottom: 15px;
     text-transform: capitalize;
+    color: white;
 }
-
 #side-mail {
     padding: 15px 20px;
     width: 100%;
     margin-bottom: 20px;
+    border: none;
+}
+
+#side-mail:focus{
+    outline: none;
 }
 
 .side-btn {
     position: absolute;
     right: 0;
     padding: 9px 12px;
+    background: var(--pcolor);
+    color: white;
+    border: 1px solid var(--pcolor);
+}
+
+.side-btn:hover{
+    color: black;
 }
 
 .side-sotial-icons {
     display: flex;
     gap: 10px;
+    margin-bottom: 30px;
 }
 
 .side-sotial-icons a {
     font-size: 30px;
+    color: var(--pcolor);
+    transition: .6s ease;
+}
+
+.side-sotial-icons a:hover{
+    transform: rotate(360deg) scale(1.3);
 }
 
 
@@ -378,12 +515,12 @@ body {
 }
 
 .newsletter-wrap h1 {
-    font-size: clamp(50px,6vw,70px);
+    font-size: clamp(50px, 6vw, 70px);
     color: white;
 }
 
 .newsletter-wrap h6 {
-    font-size: clamp(14px,1.5vw,16px);
+    font-size: clamp(14px, 1.5vw, 16px);
     text-transform: uppercase;
     margin-bottom: 20px;
     color: white;
@@ -409,7 +546,14 @@ body {
     padding: 20px 30px;
     text-transform: uppercase;
     font-weight: 500;
+      border: 1px solid black;
 }
+
+
+.footer-form .footer-btn:hover{
+    background: rgba(0, 0, 0, 0.856);
+    color: white;}
+  
 
 
 .footer-main {
@@ -432,18 +576,25 @@ body {
 .foot1 p {
     font-size: 16px;
     margin-bottom: 15px;
+    line-height: 1.5;
     color: white;
 }
 
 .footer-icons {
     display: flex;
-    gap: 1px;
+    gap: 10px;
 }
 
 .footer-icons a {
     font-size: 30px;
     color: white;
     gap: 15px;
+    transition: .6s ease;
+}
+
+.footer-icons a:hover{
+    color: var(--pcolor);
+    transform: rotate(360deg) scale(1.3);
 }
 
 .foot2 {
@@ -468,6 +619,11 @@ body {
     color: white;
     text-decoration: none;
     font-size: 16px;
+    transition: .6s ease;
+}
+
+.footer-links a:hover{
+    color: var(--pcolor);
 }
 
 .footer-bottom {
@@ -489,6 +645,11 @@ body {
 .footer-bottom div a {
     color: white;
     text-decoration: none;
+    transition: .6s ease;
+}
+
+.footer-bottom div a:hover{
+    color: var(--pcolor);
 }
 
 @media (max-width:1000px) {
@@ -504,7 +665,7 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .footer-bottom{
+    .footer-bottom {
         flex-direction: column;
         align-items: center;
         gap: 10px;

@@ -86,23 +86,93 @@
             font-weight: bold;
         }
 
+        .hero-title {
+            opacity: 0;
+            transform: translateY(50px);
+            filter: blur(8px);
+
+            animation: heroTitleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes heroTitleReveal {
+
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+                filter: blur(8px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
         .hero-text button {
             width: fit-content;
             padding: 20px 25px;
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: clamp(14px,1.5vw,16px);
+            font-size: clamp(14px, 1.5vw, 16px);
             border-radius: 7px;
             border: none;
             text-transform: uppercase;
             color: white;
             background: #EA1B29;
+
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            z-index: 1;
         }
 
-         .hero-text button span{
-            font-size: clamp(20px,2.2vw,24px);
-         }
+        .hero-text button span {
+            font-size: clamp(20px, 2.2vw, 24px);
+            transition: transform 0.4s ease;
+        }
+
+        /* Shine effect */
+        .hero-text button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.5),
+                    transparent);
+            transform: skewX(-25deg);
+            transition: 0.6s ease;
+        }
+
+        /* Button Hover */
+        .hero-text button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(234, 27, 41, 0.35);
+        }
+
+        /* Shine move */
+        .hero-text button:hover::before {
+            left: 130%;
+        }
+
+
+
+        /* Icon hover animation */
+        .hero-text button:hover span {
+            transform: rotate(90deg);
+        }
+
+        /* Click */
+        .hero-text button:active {
+            transform: translateY(-1px) scale(0.97);
+        }
 
         .hero-foot {
             display: flex;
@@ -123,8 +193,12 @@
             border-radius: 7px;
             background: rgba(128, 128, 128, 0.13);
             backdrop-filter: blur(20px);
+            transition: .6s ease;
+        }
 
-
+        .hero-foot div:hover {
+            transform: scale(0.9);
+            box-shadow: 1px 1px 20px rgb(255, 116, 116);
         }
 
 
@@ -133,13 +207,13 @@
             align-items: center;
             gap: 10px;
             color: white;
-            font-size: clamp(20px,2.2vw,25px);
+            font-size: clamp(20px, 2.2vw, 25px);
             margin-bottom: 10px;
         }
 
         .hero-foot div h2 span {
             color: var(--pcolor);
-            font-size: clamp(25jpx,2.6vw,30px);
+            font-size: clamp(25jpx, 2.6vw, 30px);
         }
 
         .hero-foot div p {
@@ -159,14 +233,13 @@
                 padding-left: 0px;
             }
 
-              .hero-text h3 {
+            .hero-text h3 {
                 text-align: center;
-              }
+            }
 
-                .hero-text h1{
-                     text-align: center;
-                }
-
+            .hero-text h1 {
+                text-align: center;
+            }
 
             .hero-foot {
                 display: flex;
@@ -175,11 +248,7 @@
                 align-items: center;
                 padding-right: 0;
                 padding: 25px;
-
                 width: 100%;
-
-
-
             }
 
             .hero-foot div {
@@ -190,7 +259,7 @@
             .hero-foot div p {
                 font-size: 14px;
                 width: 100%;
-                  max-width: 100%;
+                max-width: 100%;
             }
 
 
@@ -230,7 +299,7 @@
             <a href=""><img src="./src/logo.webp" alt="" class="companylogo"></a>
 
             <div class="nav-links">
-                <a href="index.html">Home</a>
+                <a href="index.html" class="active">Home</a>
                 <a href="about.html">About</a>
                 <a href="service.html">Services</a>
                 <a href="blog.html">Blog</a>
@@ -255,7 +324,7 @@
                 </div>
 
                 <div class="side-links">
-                    <a href="index.html">Home</a>
+                    <a href="index.html" class="active">Home</a>
                     <a href="about.html">About</a>
                     <a href="service.html">Services</a>
                     <a href="blog.html">Blog</a>
@@ -318,7 +387,7 @@
     <section class="hero-section">
         <div class="hero-text">
             <h3>Smart <span>|</span> Integrated <span>|</span> Enterprise</h3>
-            <h1>Transform Your Business <br> with Smarter ERP</h1>
+            <h1 class="hero-title">Transform Your Business <br> with Smarter ERP</h1>
             <h3>Streamline Operations, Connect Teams, and Drive Business Growth</h3>
             <button>
                 Explore Solutions
