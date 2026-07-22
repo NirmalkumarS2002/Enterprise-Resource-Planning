@@ -22,15 +22,68 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: "Outfit", sans-serif;
         }
 
+        html,
+        body {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            position: relative;
+        }
+
+
         .hero-section {
-            height: 100vh;
+            height: 85vh;
             width: 100%;
-            background: url("./src/hero-bg.webp");
+            background: linear-gradient(125deg, rgba(0, 0, 0, 0.705), rgba(0, 0, 0, 0.616)), url("./src/hero-bg2.webp");
             background-size: cover;
             background-repeat: no-repeat;
-            background-position: center;
+            background-position: bottom center;
+
+
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin-right: 300px;
+            padding-left: 100px;
+        }
+
+        .hero-text h3 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: white;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .hero-text h1 {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .hero-text button {
+            width: fit-content;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            border-radius: 7px;
+            border: none;
+            text-transform: uppercase;
+            color: white;
+            background: #EA1B29;
         }
     </style>
 </head>
@@ -53,7 +106,7 @@
             </div>
 
             <div class="head-sotial">
-                <h4>Follow Us:</h4>
+                <h4>Follow Us :</h4>
                 <div class="head-sotial-icons">
                     <a href="404.html"><i class="fa-brands fa-whatsapp"></i></a>
                     <a href="404.html"><i class="fa-brands fa-facebook"></i></a>
@@ -77,7 +130,7 @@
             <div class="head-icons">
                 <a href=""><span class="material-symbols-outlined search">Search</span></a>
                 <a href="login.html" class="loginbtn">Login <span class="material-symbols-outlined">login</span></a>
-                <a href=""><span class="material-symbols-outlined menu-btn">menu</span></a>
+                <span class="material-symbols-outlined menu-btn">menu</span>
             </div>
 
             <div class="head-sidebar">
@@ -153,8 +206,114 @@
     </div>
 
     <section class="hero-section">
+        <div class="hero-text">
+            <h3>Smart | Integrated | Enterprise</h3>
+            <h1>Transform Your Business <br> with Smarter ERP</h1>
+            <h3>Streamline Operations, Connect Teams, and Drive Business Growth</h3>
+            <button>
+                Explore Solutions
+                <span class="material-symbols-outlined">add</span>
+            </button>
+        </div>
 
     </section>
+
+    <footer class="footer">
+
+        <div class="newsletter-wrap">
+            <h1>Newsletter</h1>
+            <h6>Stay updated</h6>
+
+            <div class="footer-form">
+                <input type="email" placeholder="Email Address" id="footer-mail">
+                <button class="footer-btn">Subscribe</button>
+            </div>
+        </div>
+
+        <div class="footer-main">
+            <div class="foot1">
+                <a href=""><img src="./src/logo.webp" alt="company Logo" class="footer-logo"></a>
+
+                <p>we strive to build long-term partnerships  through excellence and customer satisfation</p>
+
+                <div class="footer-icons">
+                    <a href=""><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href=""><i class="fa-brands fa-facebook"></i></a>
+                    <a href=""><i class="fa-brands fa-instagram"></i></a>
+                    <a href=""><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="foot2">
+                <h2>Quick Links</h2>
+
+                <div class="footer-links">
+
+                    <a href="home">Home</a>
+                    <a href="">About</a>
+                    <a href="">Service</a>
+                    <a href="">blog</a>
+                    <a href="">Contact</a>
+
+                </div>
+            </div>
+
+            <div class="foot2">
+                <h2>Services</h2>
+
+                <div class="footer-links">
+
+                    <a href="home">pages</a>
+                    <a href="">Pricing</a>
+                    <a href="">Team</a>
+                    <a href="">Operations</a>
+                    <a href="">Source</a>
+
+                </div>
+            </div>
+
+            
+            <div class="foot2">
+                <h2>Services</h2>
+
+                <div class="footer-links">
+
+                    <a href="home">pages</a>
+                    <a href="">Pricing</a>
+                    <a href="">Team</a>
+                    <a href="">Operations</a>
+                    <a href="">Source</a>
+
+                </div>
+            </div>
+
+            <div class="foot2">
+                <h2>Address</h2>
+
+                <div class="footer-links">
+
+                    <a href="home">+91 12345 67898</a>
+                    <a href="">admin@gmail.com</a>
+                    <a href="">Chennai, tamilnadu</a>
+
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright @ 2026 All rights Reserved</p>
+
+            <div>
+                <a href="">Terms & condition</a> | <a href="">Privacy</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
 </body>
 
 </html>
