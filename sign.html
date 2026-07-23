@@ -883,6 +883,9 @@ body {
     font-size: 11px;
 
     text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .signup-login-link a {
@@ -893,10 +896,30 @@ body {
     text-decoration: none;
 
     margin-left: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.signup-login-link a span{
+    font-size: 18px;
+}
+
+.signup-login-link div{
+    display: flex; 
+    gap: 10px;
+    align-items: center;
 }
 
 .signup-login-link a:hover {
-    text-decoration: underline;
+    text-decoration: none   ;
+}
+
+@media (max-width:420px) {
+    .signup-login-link{
+        flex-direction: column;
+        gap: 10px;
+    }
 }
 
 
@@ -1553,11 +1576,18 @@ body {
 
                     <div class="signup-login-link">
 
-                        Already have an account?
+                        <div>
+                            Already have an account?
 
                         <a href="login.html">
                             Login Now
                         </a>
+                        </div>
+
+                    <a href="index.html"> <span class="material-symbols-outlined">
+                                home
+                            </span>Back to Home</a>
+
 
                     </div>
 
@@ -1572,7 +1602,7 @@ body {
                         encrypted
                     </span>
 
-                    Your information is protected with enterprise-grade security.
+                    Your information is protected with security.
 
                 </div>
 
@@ -1895,7 +1925,7 @@ signupForm.addEventListener("submit", (e) => {
     // ====================================
 
     const mobilePattern =
-        /[^0-9]$/;
+       /^[0-9]{10}$/;
 
 
     if (signupMobile.value === "") {
@@ -2044,9 +2074,8 @@ signupForm.addEventListener("submit", (e) => {
 
         // window.location.href = "login.html";
 
-        alert(
-            "Account created successfully!"
-        );
+        alert("Account created successfully!");
+        window.location.href="login.html"
 
     }
 
