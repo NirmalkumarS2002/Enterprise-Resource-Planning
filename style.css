@@ -233,6 +233,14 @@ body {
 
 .log2{
     display: none;
+      font-size: 28px;
+    color: white;
+    transition: .6s ease
+}
+
+.log2:hover{
+     transform: scale(1.5);
+    color: var(--pcolor);
 }
 
 .menu-btn:hover{
