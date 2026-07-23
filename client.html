@@ -2234,6 +2234,21 @@
         const savedEmail = localStorage.getItem("inputemail");
 
         if (savedEmail) { userEmail.textContent = savedEmail; }
+
+           //errorpage
+
+        let errorpage = document.querySelectorAll(".primary-btn");
+
+        errorpage.forEach((error) => {
+
+            error.addEventListener("click", () => {
+
+                window.location.href = "404.html";
+
+            });
+
+        });
+
     </script>
 </body>
 

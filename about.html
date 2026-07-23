@@ -11,7 +11,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 
-      <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
     <style>
         * {
             margin: 0;
@@ -20,7 +20,8 @@
             font-family: "Outfit", sans-serif;
         }
 
-        html, body {
+        html,
+        body {
             overflow-x: hidden;
             scroll-behavior: smooth;
             background: white;
@@ -254,13 +255,13 @@
             background: white;
             border-radius: 10px;
             padding: 45px;
-            border: 1px solid rgba(0,0,0,0.06);
+            border: 1px solid rgba(0, 0, 0, 0.06);
             transition: .5s ease;
         }
 
         .mv-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
         }
 
         .mv-card span.material-symbols-outlined {
@@ -307,15 +308,18 @@
         .value-card {
             padding: 35px 25px;
             border-radius: 10px;
-            border: 1px solid rgba(0,0,0,0.08);
+            border: 1px solid rgba(0, 0, 0, 0.08);
             text-align: center;
             transition: .5s ease;
+
+            display: flex;
+            flex-direction: column;
         }
 
         .value-card:hover {
             border-color: var(--pcolor);
             transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
         }
 
         .value-card span.material-symbols-outlined {
@@ -327,13 +331,16 @@
 
         .value-card h4 {
             font-size: 18px;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
+            flex: 1;
         }
 
         .value-card p {
             font-size: 14px;
             line-height: 1.6;
             color: #555;
+            min-height: 70px;
+            flex: 1;
         }
 
         @media (max-width: 1000px) {
@@ -383,6 +390,14 @@
             }
         }
 
+        @media (max-width:600px) {
+
+            .stats-section {
+                padding: 40px 5px;
+            }
+
+        }
+
         /* ===== 6. LEADERSHIP TEAM ===== */
         .team-section {
             max-width: 1400px;
@@ -418,7 +433,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(0deg, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.05) 65%);
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 15%, rgba(0, 0, 0, 0.05) 65%);
         }
 
         .team-info {
@@ -483,8 +498,8 @@
             justify-content: space-between;
             gap: 30px;
             flex-wrap: wrap;
-            background: linear-gradient(120deg, rgba(0,0,0,0.75), rgba(234,27,41,0.55)),
-                url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+            background: linear-gradient(120deg, rgba(0, 0, 0, 0.75), rgba(234, 27, 41, 0.55)),
+                url("./src/hero3.webp") center/cover no-repeat;
         }
 
         .cta-text h2 {
@@ -504,6 +519,7 @@
             display: flex;
             gap: 15px;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         .btn-outline {
@@ -536,12 +552,370 @@
                 margin-inline: auto;
             }
         }
+
+        /* =========================================
+   ABOUT PAGE - DARK THEME
+========================================= */
+
+        html,
+        body {
+            background: #0d0f10;
+            color: #ffffff;
+        }
+
+
+        /* =========================
+   1. PAGE BANNER
+========================= */
+
+        .page-banner {
+            background:
+                linear-gradient(125deg,
+                    rgba(0, 0, 0, 0.82),
+                    rgba(10, 10, 10, 0.75)),
+                url("./src/abt-bg.webp") center / cover no-repeat;
+        }
+
+        .page-banner h1 {
+            color: #ffffff;
+        }
+
+
+        /* =========================
+   2. OUR STORY
+========================= */
+
+        .story-section {
+            background: #0d0f10;
+            max-width: none;
+
+            padding-left: max(100px,
+                    calc((100% - 1400px) / 2 + 100px));
+
+            padding-right: max(100px,
+                    calc((100% - 1400px) / 2 + 100px));
+        }
+
+        .story-img-main {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .story-img-sub {
+            border-color: #0d0f10;
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .story-badge {
+            background: #181b1d;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .story-text h2 {
+            color: #ffffff;
+        }
+
+        .story-text p {
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+
+        /* =========================
+   EYEBROW
+========================= */
+
+        .eyebrow {
+            color: var(--pcolor);
+        }
+
+        .eyebrow::before {
+            background: var(--pcolor);
+        }
+
+
+        /* =========================
+   3. MISSION & VISION
+========================= */
+
+        .mv-section {
+            background: #101315;
+
+            max-width: none;
+
+            padding-left: max(100px,
+                    calc((100% - 1400px) / 2 + 100px));
+
+            padding-right: max(100px,
+                    calc((100% - 1400px) / 2 + 100px));
+        }
+
+        .mv-card {
+            background: #171a1c;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .mv-card:hover {
+            border-color:
+                rgba(234, 27, 41, 0.6);
+
+            background: #1b1e20;
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .mv-card h3 {
+            color: #ffffff;
+        }
+
+        .mv-card p {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .mv-card span.material-symbols-outlined {
+            background: var(--pcolor);
+            color: #ffffff;
+        }
+
+
+        /* =========================
+   4. CORE VALUES
+========================= */
+
+        .values-section {
+            background: #0d0f10;
+
+            max-width: none;
+
+            padding-left: max(100px,
+                    calc((100% - 1400px) / 2 + 100px));
+
+            padding-right: max(100px,
+                    calc((100% - 1400px) / 2 + 100px));
+        }
+
+        .section-head h2 {
+            color: #ffffff;
+        }
+
+        .value-card {
+            background: #151819;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .value-card:hover {
+            background:
+                rgba(234, 27, 41, 0.05);
+
+            border-color: var(--pcolor);
+
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .value-card h4 {
+            color: #ffffff;
+        }
+
+        .value-card p {
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+        .value-card span.material-symbols-outlined {
+            color: var(--pcolor);
+        }
+
+
+        /* =========================
+   5. STATS
+========================= */
+
+        .stats-section {
+            background: #151819;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.05);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item {
+            padding: 20px;
+
+            border-right:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item h2 {
+            color: var(--pcolor);
+        }
+
+        .stat-item p {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+
+        /* =========================
+   6. LEADERSHIP TEAM
+========================= */
+
+        .team-section {
+            background: #0d0f10;
+
+            max-width: none;
+
+            padding-left: max(100px,
+                    calc((100% - 1400px) / 2 + 100px));
+
+            padding-right: max(100px,
+                    calc((100% - 1400px) / 2 + 100px));
+        }
+
+        .team-card {
+            background: #171a1c;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .team-card::before {
+            z-index: 1;
+
+            background:
+                linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.95) 5%,
+                    rgba(0, 0, 0, 0.65) 35%,
+                    rgba(0, 0, 0, 0.05) 70%);
+        }
+
+        .team-info {
+            z-index: 2;
+        }
+
+        .team-info h4 {
+            color: #ffffff;
+        }
+
+        .team-info span {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+
+        /* =========================
+   7. CTA
+========================= */
+
+        .cta-section {
+            border-top:
+                1px solid rgba(255, 255, 255, 0.05);
+
+            background:
+                linear-gradient(120deg,
+                    rgba(0, 0, 0, 0.88),
+                    rgba(80, 5, 10, 0.72)),
+                url("./src/hero1.webp") center / cover no-repeat;
+        }
+
+
+        /* =========================
+   BUTTON
+========================= */
+
+        .btn-primary {
+            background: var(--pcolor);
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            border-color:
+                rgba(255, 255, 255, 0.7);
+
+            color: #ffffff;
+        }
+
+        .btn-outline:hover {
+            background: #ffffff;
+            color: #101315;
+        }
+
+
+        /* =========================
+   TEXT SELECTION
+========================= */
+
+        ::selection {
+            background: var(--pcolor);
+            color: #ffffff;
+        }
+
+
+        /* =========================
+   RESPONSIVE
+========================= */
+
+        @media (max-width: 960px) {
+
+            .story-section,
+            .mv-section,
+            .values-section,
+            .team-section {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .stat-item {
+                border-right: none;
+
+                border-bottom:
+                    1px solid rgba(255, 255, 255, 0.08);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .story-section,
+            .mv-section,
+            .values-section,
+            .team-section {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+        }
     </style>
 </head>
 
 <body>
 
-        <div class="header">
+    <div class="header">
         <div class="head1">
             <div class="head-details">
                 <div>
@@ -567,11 +941,11 @@
         </div>
 
         <div class="head2">
-            <a href=""><img src="./src/logo.webp" alt="" class="companylogo"></a>
+            <a href="index.html"><img src="./src/logo.webp" alt="" class="companylogo"></a>
 
             <div class="nav-links">
-                <a href="index.html" class="active">Home</a>
-                <a href="about.html">About</a>
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
                 <a href="service.html">Services</a>
                 <a href="blog.html">Blog</a>
                 <a href="contact.html">Contact</a>
@@ -595,8 +969,8 @@
                 </div>
 
                 <div class="side-links">
-                    <a href="index.html" class="active">Home</a>
-                    <a href="about.html">About</a>
+                    <a href="index.html">Home</a>
+                    <a href="about.html" class="active">About</a>
                     <a href="service.html">Services</a>
                     <a href="blog.html">Blog</a>
                     <a href="contact.html">Contact</a>
@@ -671,10 +1045,10 @@
     <section class="story-section">
         <div class="story-imgs">
             <img class="story-img-main"
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80"
+                src="./src/abt1.webp"
                 alt="Team working together on a project in an office">
             <img class="story-img-sub"
-                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"
+                src="./src/abt2.webp"
                 alt="Business discussion around a table">
             <div class="story-badge">
                 <h3>2013</h3>
@@ -684,10 +1058,14 @@
 
         <div class="story-text">
             <div class="eyebrow">Our Story</div>
-            <h2 style="font-size: clamp(28px,4vw,40px); margin-bottom: 20px; font-weight: 700;">Built by People Who Have Run Operations Themselves</h2>
-            <p>We started this company after years of watching businesses struggle to keep finance, inventory and workforce data in sync across disconnected tools.</p>
-            <p>Since then we have grown into a team dedicated to giving every business, big or small, one reliable system to plan, track and grow from.</p>
-            <a href="" class="btn-primary">Meet the Team <span class="material-symbols-outlined">arrow_outward</span></a>
+            <h2 style="font-size: clamp(28px,4vw,40px); margin-bottom: 20px; font-weight: 700;">Built by People Who Have
+                Run Operations Themselves</h2>
+            <p>We started this company after years of watching businesses struggle to keep finance, inventory and
+                workforce data in sync across disconnected tools.</p>
+            <p>Since then we have grown into a team dedicated to giving every business, big or small, one reliable
+                system to plan, track and grow from.</p>
+            <a href="404.html" class="btn-primary">Meet the Team <span
+                    class="material-symbols-outlined">arrow_outward</span></a>
         </div>
     </section>
 
@@ -696,13 +1074,15 @@
         <div class="mv-card">
             <span class="material-symbols-outlined">flag</span>
             <h3>Our Mission</h3>
-            <p>To give every growing business the clarity to plan with confidence, by putting finance, operations and people data in one connected place.</p>
+            <p>To give every growing business the clarity to plan with confidence, by putting finance, operations and
+                people data in one connected place.</p>
         </div>
 
         <div class="mv-card">
             <span class="material-symbols-outlined">visibility</span>
             <h3>Our Vision</h3>
-            <p>To become the operating system that businesses across every industry rely on to run their day-to-day work without friction.</p>
+            <p>To become the operating system that businesses across every industry rely on to run their day-to-day work
+                without friction.</p>
         </div>
     </section>
 
@@ -769,18 +1149,18 @@
 
         <div class="team-grid">
             <div class="team-card">
-                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Portrait of Arjun Mehta, Chief Executive Officer">
+                <img src="./src/p5.webp"
+                    alt="Portrait of Arjun Mehta, Chief Executive Officer">
                 <div class="team-info">
                     <h4>Arjun Mehta</h4>
                     <span>Chief Executive Officer</span>
-                    <div class="team-social">
-                        <a href=""><i class="fa-brands fa-linkedin-in"></i>in</a>
-                    </div>
+
                 </div>
             </div>
 
             <div class="team-card">
-                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80" alt="Portrait of Sneha Iyer, Chief Operating Officer">
+                <img src="./src/p6.webp"
+                    alt="Portrait of Sneha Iyer, Chief Operating Officer">
                 <div class="team-info">
                     <h4>Sneha Iyer</h4>
                     <span>Chief Operating Officer</span>
@@ -788,7 +1168,8 @@
             </div>
 
             <div class="team-card">
-                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" alt="Portrait of Rahul Nair, Head of Product">
+                <img src="./src/p4.webp"
+                    alt="Portrait of Rahul Nair, Head of Product">
                 <div class="team-info">
                     <h4>Rahul Nair</h4>
                     <span>Head of Product</span>
@@ -796,7 +1177,8 @@
             </div>
 
             <div class="team-card">
-                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=500&q=80" alt="Portrait of Priya Das, Head of Customer Success">
+                <img src="./src/p3.webp"
+                    alt="Portrait of Priya Das, Head of Customer Success">
                 <div class="team-info">
                     <h4>Priya Das</h4>
                     <span>Head of Customer Success</span>
@@ -813,12 +1195,12 @@
         </div>
 
         <div class="cta-btns">
-            <a href="" class="btn-primary">Book a Demo <span class="material-symbols-outlined">arrow_outward</span></a>
-            <a href="" class="btn-outline">Contact Sales <span class="material-symbols-outlined">call</span></a>
+            <a href="404.html" class="btn-primary">Book a Demo <span class="material-symbols-outlined">arrow_outward</span></a>
+            <a href="404.html" class="btn-outline">Contact Sales <span class="material-symbols-outlined">call</span></a>
         </div>
     </section>
 
-       <footer class="footer">
+    <footer class="footer">
 
         <div class="newsletter-wrap">
             <h1>Newsletter</h1>
@@ -830,11 +1212,11 @@
             </div>
         </div>
 
-        <div class="footer-main">
+     <div class="footer-main">
             <div class="foot1">
                 <a href="index.html"><img src="./src/logo.webp" alt="company Logo" class="footer-logo"></a>
 
-                <p>we strive to build long-term partnerships through excellence and customer satisfation</p>
+                <p>We strive to build long-term partnerships through excellence and customer satisfation</p>
 
                 <div class="footer-icons">
                     <a href="404.html"><i class="fa-brands fa-whatsapp"></i></a>
@@ -852,7 +1234,7 @@
                     <a href="index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="service.html">Service</a>
-                    <a href="blog.html">blog</a>
+                    <a href="blog.html">Blog</a>
                     <a href="contact.html">Contact</a>
 
                 </div>
@@ -863,7 +1245,7 @@
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
+                    <a href="404.html">Pages</a>
                     <a href="404.html">Pricing</a>
                     <a href="404.html">Team</a>
                     <a href="404.html">Operations</a>
@@ -874,17 +1256,19 @@
 
 
             <div class="foot2">
-                <h2>Services</h2>
+
+                <h2>ERP Services</h2>
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
-                    <a href="404.html">Pricing</a>
-                    <a href="404.html">Team</a>
-                    <a href="404.html">Operations</a>
-                    <a href="404.html">Source</a>
+                    <a href="404.html">Finance </a>
+                    <a href="404.html">Inventory</a>
+                    <a href="404.html">Resources</a>
+                    <a href="404.html">Supply Chain</a>
+                    <a href="404.html">Customer</a>
 
                 </div>
+
             </div>
 
             <div class="foot2">
@@ -894,7 +1278,7 @@
 
                     <a href="404.html">+91 12345 67898</a>
                     <a href="404.html">admin@gmail.com</a>
-                    <a href="404.html">Chennai, tamilnadu</a>
+                    <a href="404.html">Chennai, Tamilnadu</a>
 
                 </div>
             </div>

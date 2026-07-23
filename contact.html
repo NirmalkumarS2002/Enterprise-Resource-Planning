@@ -41,7 +41,7 @@
             justify-content: center;
             text-align: center;
             background: linear-gradient(125deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.6)),
-                url("https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1600&auto=format&fit=crop");
+                url("./src/con-bg.webp");
             background-size: cover;
             background-position: center;
         }
@@ -136,7 +136,7 @@
         }
 
         .cform-image {
-            background: url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop") center/cover no-repeat;
+            background: url("./src/con2.webp") center/cover no-repeat;
             min-height: 100%;
         }
 
@@ -322,7 +322,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             align-items: center;
-            background: var(--pcolor);
+            background: var(--dark);
         }
 
         .csupport-text {
@@ -355,7 +355,7 @@
         .csupport-btn {
             width: fit-content;
             padding: 18px 30px;
-            background: black;
+            background: var(--pcolor);
             color: white;
             border: none;
             border-radius: 6px;
@@ -375,7 +375,7 @@
         }
 
         .csupport-image {
-            background: url("https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop") center/cover no-repeat;
+            background: url("./src/loc5.webp") center/cover no-repeat;
             min-height: 420px;
         }
 
@@ -451,14 +451,14 @@
         </div>
 
         <div class="head2">
-            <a href=""><img src="./src/logo.webp" alt="" class="companylogo"></a>
+            <a href="index.html"><img src="./src/logo.webp" alt="" class="companylogo"></a>
 
             <div class="nav-links">
-                <a href="index.html" class="active">Home</a>
+                <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="service.html">Services</a>
                 <a href="blog.html">Blog</a>
-                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="active">Contact</a>
             </div>
 
             <div class="head-icons">
@@ -479,11 +479,11 @@
                 </div>
 
                 <div class="side-links">
-                    <a href="index.html" class="active">Home</a>
+                    <a href="index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="service.html">Services</a>
                     <a href="blog.html">Blog</a>
-                    <a href="contact.html">Contact</a>
+                    <a href="contact.html" class="active">Contact</a>
                 </div>
 
                 <div class="side-serivice-wrap">
@@ -539,7 +539,7 @@
             </div>
         </div>
     </div>
-    <div class="contact-page">
+
 
         <!-- ===================== SECTION 1: PAGE BANNER ===================== -->
         <section class="cpage-banner">
@@ -555,24 +555,24 @@
         <!-- ===================== SECTION 2: QUICK CONTACT CARDS ===================== -->
         <section class="cinfo-section">
             <div class="cinfo-grid">
-                <div class="cinfo-card">
+                <div class="cinfo-card errorpage">
                     <i class="fa-solid fa-location-dot"></i>
                     <h3>Visit Our Office</h3>
                     <p>No 24, Anna Salai, Chennai, Tamil Nadu, India - 600002</p>
                 </div>
 
-                <div class="cinfo-card">
+                <div class="cinfo-card errorpage">
                     <i class="fa-solid fa-phone"></i>
                     <h3>Call Us Anytime</h3>
-                    <a href="tel:+911234598765">+91 12345 98765</a>
-                    <a href="tel:+911234565432">+91 12345 65432</a>
+                    <a href="404.html">+91 12345 98765</a>
+                    <a href="404.html">+91 12345 65432</a>
                 </div>
 
-                <div class="cinfo-card">
+                <div class="cinfo-card errorpage">
                     <i class="fa-solid fa-envelope"></i>
                     <h3>Mail Support</h3>
-                    <a href="mailto:admin@gmail.com">admin@gmail.com</a>
-                    <a href="mailto:support@gmail.com">support@gmail.com</a>
+                    <a href="404.html">admin@gmail.com</a>
+                    <a href="404.html">support@gmail.com</a>
                 </div>
             </div>
         </section>
@@ -585,19 +585,27 @@
                 <h6>Send A Message</h6>
                 <h2>Let's Discuss Your ERP Requirements</h2>
 
-                <form>
-                    <div class="cform-row">
-                        <input type="text" placeholder="Your Name">
-                        <input type="text" placeholder="Company Name">
-                    </div>
-                    <div class="cform-row">
-                        <input type="email" placeholder="Email Address">
-                        <input type="text" placeholder="Phone Number">
-                    </div>
-                    <textarea placeholder="Tell us about your requirement"></textarea>
-                    <button type="submit" class="cform-btn">Submit Request <i
-                            class="fa-solid fa-arrow-right"></i></button>
-                </form>
+ <form id="contactForm">
+
+    <div class="cform-row">
+        <input type="text" id="cname" placeholder="Your Name">
+        <input type="text" id="company" placeholder="Company Name">
+    </div>
+
+    <div class="cform-row">
+        <input type="email" id="cemail" placeholder="Email Address">
+        <input type="text" id="cphone" placeholder="Phone Number">
+    </div>
+
+    <textarea id="cmessage"
+        placeholder="Tell us about your requirement"></textarea>
+
+    <button type="submit" class="cform-btn">
+        Submit Request
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+</form>
             </div>
         </section>
 
@@ -622,7 +630,7 @@
 
             <div class="cbranch-grid">
                 <div class="cbranch-card">
-                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800&auto=format&fit=crop"
+                    <img src="./src/loc1.webp"
                         alt="Chennai branch office">
                     <div class="cbranch-overlay">
                         <h3>Chennai</h3>
@@ -631,7 +639,7 @@
                 </div>
 
                 <div class="cbranch-card">
-                    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=800&auto=format&fit=crop"
+                    <img src="./src/loc2.webp"
                         alt="Bangalore branch office">
                     <div class="cbranch-overlay">
                         <h3>Bangalore</h3>
@@ -640,7 +648,7 @@
                 </div>
 
                 <div class="cbranch-card">
-                    <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?q=80&w=800&auto=format&fit=crop"
+                    <img src="./src/loc3.webp"
                         alt="Mumbai branch office">
                     <div class="cbranch-overlay">
                         <h3>Mumbai</h3>
@@ -657,15 +665,13 @@
                 <h2>Our Support Team Is Available 24/7 For Your Business</h2>
                 <p>Have questions about implementation, pricing, or a custom module? Reach out and our ERP specialists
                     will get back to you within one business day.</p>
-                <a href="#" class="csupport-btn">Schedule A Call <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="404.html" class="csupport-btn">Schedule A Call <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
             <div class="csupport-image"></div>
         </section>
 
-    </div>
 
-    </section>
 
     <footer class="footer">
 
@@ -678,12 +684,11 @@
                 <button class="footer-btn">Subscribe</button>
             </div>
         </div>
-
-        <div class="footer-main">
+ <div class="footer-main">
             <div class="foot1">
                 <a href="index.html"><img src="./src/logo.webp" alt="company Logo" class="footer-logo"></a>
 
-                <p>we strive to build long-term partnerships through excellence and customer satisfation</p>
+                <p>We strive to build long-term partnerships through excellence and customer satisfation</p>
 
                 <div class="footer-icons">
                     <a href="404.html"><i class="fa-brands fa-whatsapp"></i></a>
@@ -701,7 +706,7 @@
                     <a href="index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="service.html">Service</a>
-                    <a href="blog.html">blog</a>
+                    <a href="blog.html">Blog</a>
                     <a href="contact.html">Contact</a>
 
                 </div>
@@ -712,7 +717,7 @@
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
+                    <a href="404.html">Pages</a>
                     <a href="404.html">Pricing</a>
                     <a href="404.html">Team</a>
                     <a href="404.html">Operations</a>
@@ -723,17 +728,19 @@
 
 
             <div class="foot2">
-                <h2>Services</h2>
+
+                <h2>ERP Services</h2>
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
-                    <a href="404.html">Pricing</a>
-                    <a href="404.html">Team</a>
-                    <a href="404.html">Operations</a>
-                    <a href="404.html">Source</a>
+                    <a href="404.html">Finance </a>
+                    <a href="404.html">Inventory</a>
+                    <a href="404.html">Resources</a>
+                    <a href="404.html">Supply Chain</a>
+                    <a href="404.html">Customer</a>
 
                 </div>
+
             </div>
 
             <div class="foot2">
@@ -743,7 +750,7 @@
 
                     <a href="404.html">+91 12345 67898</a>
                     <a href="404.html">admin@gmail.com</a>
-                    <a href="404.html">Chennai, tamilnadu</a>
+                    <a href="404.html">Chennai, Tamilnadu</a>
 
                 </div>
             </div>
@@ -763,6 +770,7 @@
 
 
     <script src="script.js"></script>
+    <script src="contact.js"></script>
 </body>
 
 </html>

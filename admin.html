@@ -205,7 +205,7 @@
             min-height: 80px;
 
             padding: 15px;
-            padding-left:50px;
+            padding-left: 50px;
             display: flex;
             align-items: center;
 
@@ -255,7 +255,7 @@
             font-size: 9px;
         }
 
-        .user-email{
+        .user-email {
             font-size: 12px !important;
         }
 
@@ -278,9 +278,9 @@
             border-radius: 5px;
         }
 
-          .logout-btn span{
+        .logout-btn span {
             font-size: 20px;
-          }
+        }
 
         .logout-btn:hover {
             color: #f2182b;
@@ -1429,7 +1429,7 @@
 
 
             <div class="sidebar-bottom">
-                    
+
 
                 <button class="logout-btn">Logout
                     <span class="material-symbols-outlined">logout</span>
@@ -1492,18 +1492,18 @@
 
                     <div class="header-profile">
 
-                    
 
-                            <div class="admin-avatar">
-                       
-                            </div>
 
-                            <div>
-                                <h4 class="username">Admin User</h4>
-                                <p class="user-email">Administrator</p>
-                            </div>
+                        <div class="admin-avatar">
 
-            
+                        </div>
+
+                        <div>
+                            <h4 class="username">Admin User</h4>
+                            <p class="user-email">Administrator</p>
+                        </div>
+
+
                         <span class="material-symbols-outlined">
                             keyboard_arrow_down
                         </span>
@@ -2476,6 +2476,24 @@
         const savedEmail = localStorage.getItem("inputemail");
 
         userEmail.textContent = savedEmail;
+
+ 
+
+        //errorpage
+
+        let errorpage = document.querySelectorAll(".primary-btn");
+
+        errorpage.forEach((error) => {
+
+            error.addEventListener("click", () => {
+
+                window.location.href = "404.html";
+
+            });
+
+        });
+
+
     </script>
 </body>
 

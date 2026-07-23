@@ -40,7 +40,7 @@
         justify-content: center;
         text-align: center;
         background: linear-gradient(125deg, rgba(0,0,0,0.75), rgba(0,0,0,0.6)),
-            url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop");
+            url("./src/blog-bg.webp");
         background-size: cover;
         background-position: center;
     }
@@ -95,7 +95,7 @@
     }
 
     .bfeature-img {
-        background: url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop") center/cover no-repeat;
+        background: url("./src/blog.webp") center/cover no-repeat;
         min-height: 420px;
     }
 
@@ -120,7 +120,7 @@
 
     .bfeature-content h2 {
         color: white;
-        font-size: clamp(24px, 2.8vw, 34px);
+        font-size: clamp(22px, 2.8vw, 34px);
         line-height: 1.3;
         margin-bottom: 18px;
     }
@@ -169,6 +169,17 @@
         background: var(--pcolor);
     }
 
+    @media (max-width:600px) {
+        .bfeature-content{
+            padding: 20px 20px;
+        }
+        
+         .bfeature-meta{
+            flex-direction: column;
+         }
+
+    }
+
     /* ===================== 3. BLOG GRID ===================== */
     .bgrid-section {
         padding: 80px 100px;
@@ -207,6 +218,9 @@
         border-radius: 8px;
         overflow: hidden;
         transition: .5s ease;
+
+        display: flex;
+        flex-direction: column;
     }
 
     .bcard:hover {
@@ -232,6 +246,8 @@
 
     .bcard-body {
         padding: 25px;
+        display: flex;
+        flex-direction: column;
     }
 
     .bcard-date {
@@ -250,6 +266,7 @@
         font-size: 20px;
         line-height: 1.4;
         margin-bottom: 15px;
+        flex: 1;
     }
 
     .bcard-body p {
@@ -257,6 +274,8 @@
         font-size: 14px;
         line-height: 1.6;
         margin-bottom: 20px;
+        min-height: 60px;
+        flex: 1;
     }
 
     .bcard-link {
@@ -269,6 +288,7 @@
         align-items: center;
         gap: 8px;
         transition: .5s ease;
+        flex: 1;
     }
 
     .bcard-link:hover {
@@ -329,7 +349,7 @@
     }
 
     .bauthor-img {
-        background: url("https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1200&auto=format&fit=crop") center/cover no-repeat;
+        background: url("./src/hero6.webp") center/cover no-repeat;
         min-height: 420px;
     }
 
@@ -387,64 +407,6 @@
         font-size: 13px;
     }
 
-    /* ===================== 6. NEWSLETTER CTA ===================== */
-    .bnews-section {
-        padding: 70px 100px;
-        background: var(--pcolor);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 30px;
-        flex-wrap: wrap;
-    }
-
-    .bnews-text h2 {
-        color: white;
-        font-size: clamp(24px, 3vw, 34px);
-        margin-bottom: 10px;
-    }
-
-    .bnews-text p {
-        color: rgba(255,255,255,0.9);
-        font-size: 15px;
-        max-width: 460px;
-    }
-
-    .bnews-form {
-        display: flex;
-        gap: 10px;
-        max-width: 420px;
-        width: 100%;
-    }
-
-    .bnews-form input {
-        width: 100%;
-        padding: 18px 20px;
-        border: none;
-        font-size: 14px;
-        background: black;
-        color: white;
-    }
-
-    .bnews-form input:focus {
-        outline: none;
-    }
-
-    .bnews-form button {
-        padding: 18px 28px;
-        background: black;
-        color: white;
-        border: 1px solid black;
-        text-transform: uppercase;
-        font-size: 14px;
-        cursor: pointer;
-        transition: .5s ease;
-    }
-
-    .bnews-form button:hover {
-        background: white;
-        color: var(--pcolor);
-    }
 
     /* ===================== RESPONSIVE ===================== */
     @media (max-width: 1000px) {
@@ -490,13 +452,13 @@
         </div>
 
         <div class="head2">
-            <a href=""><img src="./src/logo.webp" alt="" class="companylogo"></a>
+            <a href="index.html"><img src="./src/logo.webp" alt="" class="companylogo"></a>
 
             <div class="nav-links">
-                <a href="index.html" class="active">Home</a>
+                <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="service.html">Services</a>
-                <a href="blog.html">Blog</a>
+                <a href="blog.html" class="active">Blog</a>
                 <a href="contact.html">Contact</a>
             </div>
 
@@ -518,10 +480,10 @@
                 </div>
 
                 <div class="side-links">
-                    <a href="index.html" class="active">Home</a>
+                    <a href="index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="service.html">Services</a>
-                    <a href="blog.html">Blog</a>
+                    <a href="blog.html" class="active">Blog</a>
                     <a href="contact.html">Contact</a>
                 </div>
 
@@ -578,7 +540,7 @@
             </div>
         </div>
     </div>
-    <div class="blog-page">
+
 
     <!-- ===================== SECTION 1: PAGE BANNER ===================== -->
     <section class="bpage-banner">
@@ -607,7 +569,7 @@
                     <div><i class="fa-regular fa-comment"></i> 8 Comments</div>
                 </div>
 
-                <a href="#" class="bfeature-btn">Read Full Story <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="404.html" class="bfeature-btn">Read Full Story <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -622,37 +584,37 @@
         <div class="bgrid">
             <div class="bcard">
                 <div class="bcard-img">
-                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop" alt="Data analytics dashboard on screen">
+                    <img src="./src/b1.webp" alt="Data analytics dashboard on screen">
                 </div>
                 <div class="bcard-body">
                     <div class="bcard-date"><i class="fa-regular fa-calendar"></i> July 08, 2026</div>
                     <h3>Turning Raw Data Into Business Decisions</h3>
                     <p>Why real-time analytics modules are becoming the backbone of ERP-driven decision making.</p>
-                    <a href="#" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="404.html" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </div>
 
             <div class="bcard">
                 <div class="bcard-img">
-                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop" alt="Team collaborating on project workflow">
+                    <img src="./src/b5.webp" alt="Team collaborating on project workflow">
                 </div>
                 <div class="bcard-body">
                     <div class="bcard-date"><i class="fa-regular fa-calendar"></i> June 29, 2026</div>
                     <h3>Automating Workflows Across Departments</h3>
                     <p>A practical guide to connecting finance, HR, and inventory teams through one workflow engine.</p>
-                    <a href="#" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="404.html" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </div>
 
             <div class="bcard">
                 <div class="bcard-img">
-                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop" alt="Cybersecurity lock icon on laptop screen">
+                    <img src="./src/b4.webp" alt="Cybersecurity lock icon on laptop screen">
                 </div>
                 <div class="bcard-body">
                     <div class="bcard-date"><i class="fa-regular fa-calendar"></i> June 20, 2026</div>
-                    <h3>Securing Enterprise Data In A Hybrid Cloud</h3>
+                    <h3>Securing Enterprise Data In A Hybrid</h3>
                     <p>Key practices for keeping ERP data safe as more companies split operations between cloud and on-premise.</p>
-                    <a href="#" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="404.html" class="bcard-link">Continue Reading <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -661,37 +623,37 @@
     <!-- ===================== SECTION 4: CATEGORIES ===================== -->
     <section class="bcat-section">
         <div class="bcat-grid">
-            <a href="#" class="bcat-card">
+            <a href="404.html" class="bcat-card">
                 <i class="fa-solid fa-chart-line"></i>
                 <h4>Finance</h4>
                 <span>12 Posts</span>
             </a>
 
-            <a href="#" class="bcat-card">
+            <a href="404.html" class="bcat-card">
                 <i class="fa-solid fa-cloud"></i>
                 <h4>Cloud</h4>
                 <span>9 Posts</span>
             </a>
 
-            <a href="#" class="bcat-card">
+            <a href="404.html" class="bcat-card">
                 <i class="fa-solid fa-shield-halved"></i>
                 <h4>Security</h4>
                 <span>7 Posts</span>
             </a>
 
-            <a href="#" class="bcat-card">
+            <a href="404.html" class="bcat-card">
                 <i class="fa-solid fa-boxes-stacked"></i>
                 <h4>Inventory</h4>
                 <span>10 Posts</span>
             </a>
 
-            <a href="#" class="bcat-card">
+            <a href="404.html" class="bcat-card">
                 <i class="fa-solid fa-users-gear"></i>
                 <h4>Workforce</h4>
                 <span>6 Posts</span>
             </a>
 
-            <a href="#" class="bcat-card">
+            <a href="404.html" class="bcat-card">
                 <i class="fa-solid fa-network-wired"></i>
                 <h4>Network</h4>
                 <span>5 Posts</span>
@@ -709,7 +671,7 @@
             <p>Our blog is put together by the same consultants and engineers who implement ERP systems for our clients, so every article comes from real project experience rather than theory.</p>
 
             <div class="bauthor-name">
-                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=200&auto=format&fit=crop" alt="Lead consultant profile photo">
+                <img src="./src/p5.webp" alt="Lead consultant profile photo">
                 <div>
                     <h4>Divya Ramesh</h4>
                     <span>Lead ERP Consultant</span>
@@ -718,20 +680,8 @@
         </div>
     </section>
 
-    <!-- ===================== SECTION 6: NEWSLETTER CTA ===================== -->
-    <section class="bnews-section">
-        <div class="bnews-text">
-            <h2>Get New Posts In Your Inbox</h2>
-            <p>Subscribe to receive our latest ERP articles and industry updates once a week.</p>
-        </div>
 
-        <div class="bnews-form">
-            <input type="email" placeholder="Enter your email">
-            <button type="submit">Subscribe</button>
-        </div>
-    </section>
 
-</div>
 
 
    <footer class="footer">
@@ -746,11 +696,11 @@
             </div>
         </div>
 
-        <div class="footer-main">
+      <div class="footer-main">
             <div class="foot1">
                 <a href="index.html"><img src="./src/logo.webp" alt="company Logo" class="footer-logo"></a>
 
-                <p>we strive to build long-term partnerships through excellence and customer satisfation</p>
+                <p>We strive to build long-term partnerships through excellence and customer satisfation</p>
 
                 <div class="footer-icons">
                     <a href="404.html"><i class="fa-brands fa-whatsapp"></i></a>
@@ -768,7 +718,7 @@
                     <a href="index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="service.html">Service</a>
-                    <a href="blog.html">blog</a>
+                    <a href="blog.html">Blog</a>
                     <a href="contact.html">Contact</a>
 
                 </div>
@@ -779,7 +729,7 @@
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
+                    <a href="404.html">Pages</a>
                     <a href="404.html">Pricing</a>
                     <a href="404.html">Team</a>
                     <a href="404.html">Operations</a>
@@ -790,17 +740,19 @@
 
 
             <div class="foot2">
-                <h2>Services</h2>
+
+                <h2>ERP Services</h2>
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
-                    <a href="404.html">Pricing</a>
-                    <a href="404.html">Team</a>
-                    <a href="404.html">Operations</a>
-                    <a href="404.html">Source</a>
+                    <a href="404.html">Finance </a>
+                    <a href="404.html">Inventory</a>
+                    <a href="404.html">Resources</a>
+                    <a href="404.html">Supply Chain</a>
+                    <a href="404.html">Customer</a>
 
                 </div>
+
             </div>
 
             <div class="foot2">
@@ -810,7 +762,7 @@
 
                     <a href="404.html">+91 12345 67898</a>
                     <a href="404.html">admin@gmail.com</a>
-                    <a href="404.html">Chennai, tamilnadu</a>
+                    <a href="404.html">Chennai, Tamilnadu</a>
 
                 </div>
             </div>

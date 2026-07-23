@@ -41,7 +41,7 @@
             justify-content: center;
             text-align: center;
             background: linear-gradient(125deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.6)),
-                url("https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1600&auto=format&fit=crop");
+                url("./src/service-bg.webp");
             background-size: cover;
             background-position: center;
         }
@@ -178,6 +178,9 @@
             border-radius: 8px;
             padding: 40px 30px;
             transition: .5s ease;
+
+            display: flex;
+            flex-direction: column;
         }
 
         .sgrid-card:hover {
@@ -186,7 +189,7 @@
             background: rgba(234, 27, 41, 0.06);
         }
 
-        .sgrid-card i {
+        .sgrid-card>i {
             font-size: 34px;
             color: var(--pcolor);
             margin-bottom: 25px;
@@ -197,6 +200,7 @@
             color: white;
             font-size: 21px;
             margin-bottom: 14px;
+            flex: 1;
         }
 
         .sgrid-card p {
@@ -204,6 +208,7 @@
             font-size: 15px;
             line-height: 1.6;
             margin-bottom: 20px;
+            flex: 1;
         }
 
         .sgrid-card a {
@@ -216,6 +221,11 @@
             align-items: center;
             gap: 8px;
             transition: .5s ease;
+        }
+
+        .sgrid-card a i{
+            font-size: 20px;
+            color: var(--pcolor);
         }
 
         .sgrid-card a:hover {
@@ -259,6 +269,11 @@
             position: relative;
         }
 
+        .sprocess-step:hover{
+               border: 1px dashed var(--pcolor);
+               background: rgba(252, 114, 114, 0.096);
+        }
+
         .sprocess-num {
             width: 50px;
             height: 50px;
@@ -293,7 +308,7 @@
         }
 
         .swhy-image {
-            background: url("https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop") center/cover no-repeat;
+            background: url("./src/hero1.webp") center/cover no-repeat;
             min-height: 100%;
         }
 
@@ -508,6 +523,12 @@
                 transform: translateY(-8px);
             }
         }
+
+        @media (max-width:500px) {
+            .sprocess-grid{
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -540,12 +561,12 @@
         </div>
 
         <div class="head2">
-            <a href=""><img src="./src/logo.webp" alt="" class="companylogo"></a>
+            <a href="index.html"><img src="./src/logo.webp" alt="" class="companylogo"></a>
 
             <div class="nav-links">
-                <a href="index.html" class="active">Home</a>
-                <a href="about.html">About</a>
-                <a href="service.html">Services</a>
+                <a href="index.html">Home</a>
+                <a href="about.html" >About</a>
+                <a href="service.html"  class="active">Services</a>
                 <a href="blog.html">Blog</a>
                 <a href="contact.html">Contact</a>
             </div>
@@ -568,9 +589,9 @@
                 </div>
 
                 <div class="side-links">
-                    <a href="index.html" class="active">Home</a>
+                    <a href="index.html" >Home</a>
                     <a href="about.html">About</a>
-                    <a href="service.html">Services</a>
+                    <a href="service.html"  class="active">Services</a>
                     <a href="blog.html">Blog</a>
                     <a href="contact.html">Contact</a>
                 </div>
@@ -628,7 +649,7 @@
             </div>
         </div>
     </div>
-<div class="service-page">
+
 
     <!-- ===================== SECTION 1: PAGE BANNER ===================== -->
     <section class="spage-banner">
@@ -644,7 +665,7 @@
     <!-- ===================== SECTION 2: SERVICES OVERVIEW ===================== -->
     <section class="sover-section">
         <div class="sover-image">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop"
+            <img src="./src/ser1.webp"
                 alt="ERP dashboard on office monitor">
         </div>
 
@@ -674,42 +695,42 @@
                 <i class="fa-solid fa-server"></i>
                 <h3>Managed IT Services</h3>
                 <p>Round-the-clock monitoring and maintenance of your critical business systems.</p>
-                <a href="#">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="404.html">404.html More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
             <div class="sgrid-card">
                 <i class="fa-solid fa-cloud-arrow-up"></i>
                 <h3>Cloud Services</h3>
                 <p>Migrate and manage your infrastructure on a secure, scalable cloud environment.</p>
-                <a href="#">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
             <div class="sgrid-card">
                 <i class="fa-solid fa-shield-halved"></i>
                 <h3>Cybersecurity Services</h3>
                 <p>Protect company data with layered security, monitoring, and incident response.</p>
-                <a href="#">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
             <div class="sgrid-card">
                 <i class="fa-solid fa-network-wired"></i>
                 <h3>Network Services</h3>
                 <p>Design and manage reliable networks that keep every location connected.</p>
-                <a href="#">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
             <div class="sgrid-card">
                 <i class="fa-solid fa-chart-line"></i>
                 <h3>Data Analytics</h3>
                 <p>Turn operational data into dashboards and reports that support faster decisions.</p>
-                <a href="#">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
             <div class="sgrid-card">
                 <i class="fa-solid fa-laptop-code"></i>
                 <h3>IT Consulting</h3>
                 <p>Strategic guidance on technology investments aligned with your business goals.</p>
-                <a href="#">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -809,7 +830,7 @@
                     <li><i class="fa-solid fa-check"></i> Email support</li>
                     <li><i class="fa-solid fa-check"></i> Monthly reports</li>
                 </ul>
-                <a href="#" class="sprice-btn">Get Started</a>
+                <a href="404.html" class="sprice-btn">Get Started</a>
             </div>
 
             <div class="sprice-card featured">
@@ -821,7 +842,7 @@
                     <li><i class="fa-solid fa-check"></i> Priority support</li>
                     <li><i class="fa-solid fa-check"></i> Custom integrations</li>
                 </ul>
-                <a href="#" class="sprice-btn">Get Started</a>
+                <a href="404.html" class="sprice-btn">Get Started</a>
             </div>
 
             <div class="sprice-card">
@@ -833,14 +854,14 @@
                     <li><i class="fa-solid fa-check"></i> Dedicated account manager</li>
                     <li><i class="fa-solid fa-check"></i> On-site deployment option</li>
                 </ul>
-                <a href="#" class="sprice-btn">Contact Sales</a>
+                <a href="404.html" class="sprice-btn">Contact Sales</a>
             </div>
         </div>
     </section>
 
 
 
-</div>
+
 
 
         <footer class="footer">
@@ -855,11 +876,11 @@
             </div>
         </div>
 
-        <div class="footer-main">
+      <div class="footer-main">
             <div class="foot1">
                 <a href="index.html"><img src="./src/logo.webp" alt="company Logo" class="footer-logo"></a>
 
-                <p>we strive to build long-term partnerships through excellence and customer satisfation</p>
+                <p>We strive to build long-term partnerships through excellence and customer satisfation</p>
 
                 <div class="footer-icons">
                     <a href="404.html"><i class="fa-brands fa-whatsapp"></i></a>
@@ -877,7 +898,7 @@
                     <a href="index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="service.html">Service</a>
-                    <a href="blog.html">blog</a>
+                    <a href="blog.html">Blog</a>
                     <a href="contact.html">Contact</a>
 
                 </div>
@@ -888,7 +909,7 @@
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
+                    <a href="404.html">Pages</a>
                     <a href="404.html">Pricing</a>
                     <a href="404.html">Team</a>
                     <a href="404.html">Operations</a>
@@ -899,17 +920,19 @@
 
 
             <div class="foot2">
-                <h2>Services</h2>
+
+                <h2>ERP Services</h2>
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
-                    <a href="404.html">Pricing</a>
-                    <a href="404.html">Team</a>
-                    <a href="404.html">Operations</a>
-                    <a href="404.html">Source</a>
+                    <a href="404.html">Finance </a>
+                    <a href="404.html">Inventory</a>
+                    <a href="404.html">Resources</a>
+                    <a href="404.html">Supply Chain</a>
+                    <a href="404.html">Customer</a>
 
                 </div>
+
             </div>
 
             <div class="foot2">
@@ -919,7 +942,7 @@
 
                     <a href="404.html">+91 12345 67898</a>
                     <a href="404.html">admin@gmail.com</a>
-                    <a href="404.html">Chennai, tamilnadu</a>
+                    <a href="404.html">Chennai, Tamilnadu</a>
 
                 </div>
             </div>

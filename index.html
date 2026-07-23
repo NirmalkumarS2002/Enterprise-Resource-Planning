@@ -32,7 +32,7 @@
             position: relative;
         }
 
-         :root {
+        :root {
             --pcolor: #EA1B29;
             --dark: #101315;
         }
@@ -262,7 +262,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(0deg, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0.1) 60%);
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0.1) 60%);
         }
 
         .module-card:hover img {
@@ -366,15 +366,17 @@
         .process-step {
             position: relative;
             padding: 35px 25px;
-            border: 1px solid rgba(0,0,0,0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
             border-radius: 10px;
             transition: .5s ease;
+            display: flex;
+            flex-direction: column;
         }
 
         .process-step:hover {
             border-color: var(--pcolor);
             transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
         }
 
         .process-num {
@@ -386,13 +388,15 @@
 
         .process-step h3 {
             font-size: 19px;
-            margin-bottom: 12px;
+
+            min-height: 30px;
         }
 
         .process-step p {
             font-size: 14.5px;
             line-height: 1.6;
             color: #555;
+            flex: 1;
         }
 
         @media (max-width: 1000px) {
@@ -495,9 +499,12 @@
             padding: 35px;
             border-radius: 10px;
             background: white;
-            border: 1px solid rgba(0,0,0,0.08);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             transition: .5s ease;
+
+            display: flex;
+            flex-direction: column;
         }
 
         .testimonial-card:hover {
@@ -515,6 +522,7 @@
             line-height: 1.7;
             color: #444;
             margin: 20px 0 25px;
+            flex: 1;
         }
 
         .testimonial-person {
@@ -573,6 +581,10 @@
             padding: 40px 30px;
             color: white;
             transition: .5s ease;
+
+            display: flex;
+            flex-direction: column;
+
         }
 
         .pricing-card.featured {
@@ -613,6 +625,7 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
+            flex: 1;
             margin: 25px 0 30px;
         }
 
@@ -673,7 +686,7 @@
             justify-content: space-between;
             gap: 30px;
             flex-wrap: wrap;
-            background: linear-gradient(120deg, rgba(0,0,0,0.75), rgba(234,27,41,0.55)), url("https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+            background: linear-gradient(120deg, rgba(0, 0, 0, 0.75), rgba(234, 27, 41, 0.55)), url("./src/hero10.webp") center/cover no-repeat;
         }
 
         .cta-text h2 {
@@ -693,6 +706,7 @@
             display: flex;
             gap: 15px;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         .btn-outline {
@@ -719,6 +733,9 @@
                 padding: 70px 25px;
                 flex-direction: column;
                 text-align: center;
+                justify-content: center;
+
+
             }
 
             .cta-text p {
@@ -951,6 +968,501 @@
 
 
         }
+
+        html,
+        body {
+            background: #0d0f10;
+            color: #ffffff;
+        }
+
+
+        /* =====================================================
+   COMMON HEADINGS
+===================================================== */
+
+        .section-head h2,
+        .about-text h2,
+        .why-text h2 {
+            color: #ffffff;
+        }
+
+        .eyebrow {
+            color: var(--pcolor);
+        }
+
+        .eyebrow::before {
+            background: var(--pcolor);
+        }
+
+
+        /* =====================================================
+   1. ABOUT SECTION
+===================================================== */
+
+        .about-section {
+            background: #0d0f10;
+        }
+
+        .about-text h2 {
+            color: #ffffff;
+        }
+
+        .about-text p.lead {
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+        .about-points div {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .about-points div span {
+            color: #ffffff;
+            background: var(--pcolor);
+        }
+
+
+        /* Images */
+
+        .about-img-main {
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .about-img-sub {
+            border-color: #0d0f10;
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.55);
+        }
+
+
+        /* Badge */
+
+        .about-badge {
+            background: #171a1c;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .about-badge h3 {
+            color: var(--pcolor);
+        }
+
+        .about-badge p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+
+        /* =====================================================
+   2. CORE MODULES
+===================================================== */
+
+        .modules-section {
+            background: #101315;
+        }
+
+        .modules-section .section-head h2 {
+            color: #ffffff;
+        }
+
+        .module-card {
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .module-card::before {
+            z-index: 1;
+
+            background:
+                linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.96) 5%,
+                    rgba(0, 0, 0, 0.65) 45%,
+                    rgba(0, 0, 0, 0.08) 80%);
+        }
+
+        .module-card-body {
+            z-index: 2;
+        }
+
+        .module-card-body h3 {
+            color: #ffffff;
+        }
+
+        .module-card-body p {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .module-card-body span.material-symbols-outlined {
+            color: var(--pcolor);
+        }
+
+
+        /* Hover */
+
+        .module-card:hover {
+            border-color:
+                rgba(234, 27, 41, 0.7);
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+
+        /* =====================================================
+   3. STATS
+===================================================== */
+
+        .stats-section {
+            background: #0b0d0e;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.06);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .stat-item {
+            padding: 20px;
+
+            border-right:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item h2 {
+            color: var(--pcolor);
+        }
+
+        .stat-item p {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+
+        /* =====================================================
+   4. HOW IT WORKS
+===================================================== */
+
+        .process-section {
+            background: #0d0f10;
+        }
+
+        .process-section .section-head h2 {
+            color: #ffffff;
+        }
+
+        .process-step {
+            background: #151819;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .process-step:hover {
+            background:
+                rgba(234, 27, 41, 0.04);
+
+            border-color: var(--pcolor);
+
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .process-num {
+            color: rgba(234, 27, 41, 0.35);
+        }
+
+        .process-step h3 {
+            color: #ffffff;
+        }
+
+        .process-step p {
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+
+        /* =====================================================
+   5. WHY CHOOSE US
+===================================================== */
+
+        .why-section {
+            background: #101315;
+        }
+
+        .why-img {
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .why-text h2 {
+            color: #ffffff;
+        }
+
+        .why-list-item {
+            padding: 18px;
+
+            border:
+                1px solid transparent;
+
+            border-radius: 8px;
+
+            transition: 0.4s ease;
+        }
+
+        .why-list-item:hover {
+            background:
+                rgba(255, 255, 255, 0.025);
+
+            border-color:
+                rgba(255, 255, 255, 0.07);
+
+            transform: translateX(5px);
+        }
+
+        .why-list-item h4 {
+            color: #ffffff;
+        }
+
+        .why-list-item p {
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+        .why-list-item span.material-symbols-outlined {
+            color: #ffffff;
+            background: var(--pcolor);
+        }
+
+
+        /* =====================================================
+   6. TESTIMONIALS
+===================================================== */
+
+        .testimonial-section {
+            background: #0d0f10;
+        }
+
+        .testimonial-section .section-head h2 {
+            color: #ffffff;
+        }
+
+        .testimonial-card {
+            background: #151819;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .testimonial-card:hover {
+            background: #181b1d;
+
+            border-color: var(--pcolor);
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .testimonial-card>span.material-symbols-outlined {
+            color: var(--pcolor);
+        }
+
+        .testimonial-card p {
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+        .testimonial-person h4 {
+            color: #ffffff;
+        }
+
+        .testimonial-person span {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .testimonial-person img {
+            border:
+                2px solid rgba(234, 27, 41, 0.7);
+        }
+
+
+        /* =====================================================
+   7. PRICING
+===================================================== */
+
+        .pricing-section {
+            background: #101315;
+        }
+
+        .pricing-section .section-head h2 {
+            color: #ffffff;
+        }
+
+        .pricing-section .eyebrow {
+            color: var(--pcolor);
+        }
+
+        .pricing-card {
+            background: #171a1c;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            color: #ffffff;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-card:hover {
+            border-color:
+                rgba(234, 27, 41, 0.6);
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.4);
+        }
+
+
+        /* Featured pricing */
+
+        .pricing-card.featured {
+            background:
+                linear-gradient(145deg,
+                    #EA1B29,
+                    #b80f1b);
+
+            border-color: var(--pcolor);
+
+            box-shadow:
+                0 20px 45px rgba(234, 27, 41, 0.22);
+        }
+
+        .pricing-tag {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .pricing-amount {
+            color: #ffffff;
+        }
+
+        .pricing-features div {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .pricing-card:not(.featured) .pricing-features div span {
+            color: var(--pcolor);
+        }
+
+
+        /* =====================================================
+   8. CTA
+===================================================== */
+
+        .cta-section {
+            background:
+                linear-gradient(120deg,
+                    rgba(0, 0, 0, 0.9),
+                    rgba(75, 5, 10, 0.72)),
+                url("./src/hero10.webp") center / cover no-repeat;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .cta-text h2 {
+            color: #ffffff;
+        }
+
+        .cta-text p {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+
+        /* =====================================================
+   BUTTONS
+===================================================== */
+
+        .btn-primary {
+            background: var(--pcolor);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            box-shadow:
+                0 12px 30px rgba(234, 27, 41, 0.35);
+        }
+
+        .btn-outline {
+            color: #ffffff;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-outline:hover {
+            background: #ffffff;
+            color: #101315;
+        }
+
+
+        /* =====================================================
+   SELECTION
+===================================================== */
+
+        ::selection {
+            background: var(--pcolor);
+            color: #ffffff;
+        }
+
+
+        /* =====================================================
+   RESPONSIVE DARK THEME
+===================================================== */
+
+        @media (max-width: 850px) {
+
+            .stat-item {
+                border-right: none;
+
+                border-bottom:
+                    1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .stat-item:nth-last-child(-n + 2) {
+                border-bottom: none;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .stat-item {
+                border-bottom:
+                    1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+
+        }
     </style>
 </head>
 
@@ -983,7 +1495,7 @@
         </div>
 
         <div class="head2">
-            <a href=""><img src="./src/logo.webp" alt="" class="companylogo"></a>
+            <a href="index.html"><img src="./src/logo.webp" alt="" class="companylogo"></a>
 
             <div class="nav-links">
                 <a href="index.html" class="active">Home</a>
@@ -1077,7 +1589,7 @@
             <h3>Smart <span>|</span> Integrated <span>|</span> Enterprise</h3>
             <h1 class="hero-title">Transform Your Business <br> with Smarter ERP</h1>
             <h3>Streamline Operations, Connect Teams, and Drive Business Growth</h3>
-            <button>
+            <button class="errorpage">
                 Explore Solutions
                 <span class="material-symbols-outlined">add</span>
             </button>
@@ -1114,16 +1626,12 @@
 
     </section>
 
-    
+
     <!-- ============ 1. ABOUT ============ -->
     <section class="about-section">
         <div class="about-imgs">
-            <img class="about-img-main"
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
-                alt="Team reviewing ERP dashboard in a meeting room">
-            <img class="about-img-sub"
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80"
-                alt="Analytics dashboard on a laptop screen">
+            <img class="about-img-main" src="./src/hero1.webp" alt="Team reviewing ERP dashboard in a meeting room">
+            <img class="about-img-sub" src="./src/hero2.webp" alt="Analytics dashboard on a laptop screen">
             <div class="about-badge">
                 <h3>12+</h3>
                 <p>Years of ERP Delivery</p>
@@ -1132,16 +1640,20 @@
 
         <div class="about-text">
             <div class="eyebrow">Who We Are</div>
-            <h2 style="font-size: clamp(28px,4vw,40px); margin-bottom: 20px; font-weight: 700;">One Platform to Run Every Part of Your Business</h2>
-            <p class="lead">We build enterprise resource planning software that brings finance, inventory, workforce and operations onto a single connected system, so decisions are made on real data instead of guesswork.</p>
+            <h2 style="font-size: clamp(28px,4vw,40px); margin-bottom: 20px; font-weight: 700;">One Platform to Run
+                Every Part of Your Business</h2>
+            <p class="lead">We build enterprise resource planning software that brings finance, inventory, workforce and
+                operations onto a single connected system, so decisions are made on real data instead of guesswork.</p>
 
             <div class="about-points">
                 <div><span class="material-symbols-outlined">check</span> Unified data across every department</div>
-                <div><span class="material-symbols-outlined">check</span> Configurable workflows, no rebuild required</div>
+                <div><span class="material-symbols-outlined">check</span> Configurable workflows, no rebuild required
+                </div>
                 <div><span class="material-symbols-outlined">check</span> Dedicated onboarding and support team</div>
             </div>
 
-            <a href="" class="btn-primary">Learn About Us <span class="material-symbols-outlined">arrow_outward</span></a>
+            <a href="404.html" class="btn-primary">Learn About Us <span
+                    class="material-symbols-outlined">arrow_outward</span></a>
         </div>
     </section>
 
@@ -1154,7 +1666,7 @@
 
         <div class="modules-grid">
             <div class="module-card">
-                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="Finance reports on a screen">
+                <img src="./src/hero3.webp" alt="Finance reports on a screen">
                 <div class="module-card-body">
                     <span class="material-symbols-outlined">account_balance</span>
                     <h3>Finance &amp; Accounting</h3>
@@ -1163,7 +1675,7 @@
             </div>
 
             <div class="module-card">
-                <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=700&q=80" alt="Warehouse shelves with inventory">
+                <img src="./src/h9.webp" alt="Warehouse shelves with inventory">
                 <div class="module-card-body">
                     <span class="material-symbols-outlined">inventory_2</span>
                     <h3>Inventory &amp; Supply Chain</h3>
@@ -1172,7 +1684,7 @@
             </div>
 
             <div class="module-card">
-                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=80" alt="Team collaborating on human resources planning">
+                <img src="./src/p3.webp" alt="Team collaborating on human resources planning">
                 <div class="module-card-body">
                     <span class="material-symbols-outlined">groups</span>
                     <h3>Human Resources</h3>
@@ -1181,7 +1693,7 @@
             </div>
 
             <div class="module-card">
-                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="Customer relationship dashboard on a monitor">
+                <img src="./src/hero6.webp" alt="Customer relationship dashboard on a monitor">
                 <div class="module-card-body">
                     <span class="material-symbols-outlined">support_agent</span>
                     <h3>Customer Relationship</h3>
@@ -1190,7 +1702,7 @@
             </div>
 
             <div class="module-card">
-                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=700&q=80" alt="Business analytics charts on a laptop">
+                <img src="./src/hero8.webp" alt="Business analytics charts on a laptop">
                 <div class="module-card-body">
                     <span class="material-symbols-outlined">monitoring</span>
                     <h3>Business Analytics</h3>
@@ -1199,7 +1711,7 @@
             </div>
 
             <div class="module-card">
-                <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=700&q=80" alt="Server room representing cloud infrastructure">
+                <img src="./src/hero7.webp" alt="Server room representing cloud infrastructure">
                 <div class="module-card-body">
                     <span class="material-symbols-outlined">cloud_done</span>
                     <h3>Cloud Infrastructure</h3>
@@ -1254,7 +1766,7 @@
             </div>
             <div class="process-step">
                 <div class="process-num">04</div>
-                <h3>Go Live &amp; Support</h3>
+                <h3>Go Live </h3>
                 <p>Your team launches with training and a support desk on standby.</p>
             </div>
         </div>
@@ -1263,12 +1775,13 @@
     <!-- ============ 5. WHY CHOOSE US ============ -->
     <section class="why-section">
         <div class="why-img">
-            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80" alt="Business professionals reviewing operations on a tablet">
+            <img src="./src/hero9.webp" alt="Business professionals reviewing operations on a tablet">
         </div>
 
         <div class="why-text">
             <div class="eyebrow">Why Choose Us</div>
-            <h2 style="font-size: clamp(28px,4vw,38px); font-weight: 700;">Built for Businesses That Can't Afford Downtime</h2>
+            <h2 style="font-size: clamp(28px,4vw,38px); font-weight: 700;">Built for Businesses That Can't Afford
+                Downtime</h2>
 
             <div class="why-list">
                 <div class="why-list-item">
@@ -1308,21 +1821,23 @@
         <div class="testimonial-grid">
             <div class="testimonial-card">
                 <span class="material-symbols-outlined">format_quote</span>
-                <p>Switching to this ERP cut our monthly closing time in half. Finance and warehouse teams finally see the same numbers.</p>
+                <p>Switching to this ERP cut our monthly closing time in half. Finance and warehouse teams finally see
+                    the same numbers.</p>
                 <div class="testimonial-person">
-                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Portrait of Karthik Raman">
+                    <img src="./src/p4.webp" alt="Portrait of Karthik Raman">
                     <div>
                         <h4>Karthik Raman</h4>
-                        <span>Operations Director, Velosys</span>
+                        <span>Director, Velosys</span>
                     </div>
                 </div>
             </div>
 
             <div class="testimonial-card">
                 <span class="material-symbols-outlined">format_quote</span>
-                <p>The rollout was smoother than any system we've used before. Support responded within minutes whenever we needed help.</p>
+                <p>The rollout was smoother than any system we've used before. Support responded within minutes whenever
+                    we needed help.</p>
                 <div class="testimonial-person">
-                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Portrait of Anitha Suresh">
+                    <img src="./src/p5.webp" alt="Portrait of Anitha Suresh">
                     <div>
                         <h4>Anitha Suresh</h4>
                         <span>Finance Head, Orbitrail</span>
@@ -1332,12 +1847,13 @@
 
             <div class="testimonial-card">
                 <span class="material-symbols-outlined">format_quote</span>
-                <p>We now track inventory across three warehouses from one screen. Reporting that used to take days takes minutes.</p>
+                <p>We now track inventory across three warehouses from one screen. Reporting that used to take days
+                    takes minutes.</p>
                 <div class="testimonial-person">
-                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Portrait of Dev Anand">
+                    <img src="./src/p3.webp" alt="Portrait of Dev Anand">
                     <div>
                         <h4>Dev Anand</h4>
-                        <span>Supply Chain Lead, Northgate</span>
+                        <span>Lead, Northgate</span>
                     </div>
                 </div>
             </div>
@@ -1360,7 +1876,7 @@
                     <div><span class="material-symbols-outlined">check</span> Finance &amp; Inventory modules</div>
                     <div><span class="material-symbols-outlined">check</span> Email support</div>
                 </div>
-                <a href="">Choose Plan</a>
+                <a href="404.html">Choose Plan</a>
             </div>
 
             <div class="pricing-card featured">
@@ -1371,7 +1887,7 @@
                     <div><span class="material-symbols-outlined">check</span> All core modules included</div>
                     <div><span class="material-symbols-outlined">check</span> Priority support</div>
                 </div>
-                <a href="">Choose Plan</a>
+                <a href="404.html">Choose Plan</a>
             </div>
 
             <div class="pricing-card">
@@ -1382,7 +1898,7 @@
                     <div><span class="material-symbols-outlined">check</span> Custom modules &amp; integrations</div>
                     <div><span class="material-symbols-outlined">check</span> Dedicated account manager</div>
                 </div>
-                <a href="">Contact Sales</a>
+                <a href="404.html">Contact Sales</a>
             </div>
         </div>
     </section>
@@ -1395,8 +1911,9 @@
         </div>
 
         <div class="cta-btns">
-            <a href="" class="btn-primary">Book a Demo <span class="material-symbols-outlined">arrow_outward</span></a>
-            <a href="" class="btn-outline">Contact Sales <span class="material-symbols-outlined">call</span></a>
+            <a href="404.html" class="btn-primary">Book a Demo <span
+                    class="material-symbols-outlined">arrow_outward</span></a>
+            <a href="404.html" class="btn-outline">Contact Sales <span class="material-symbols-outlined">call</span></a>
         </div>
     </section>
 
@@ -1417,7 +1934,7 @@
             <div class="foot1">
                 <a href="index.html"><img src="./src/logo.webp" alt="company Logo" class="footer-logo"></a>
 
-                <p>we strive to build long-term partnerships through excellence and customer satisfation</p>
+                <p>We strive to build long-term partnerships through excellence and customer satisfation</p>
 
                 <div class="footer-icons">
                     <a href="404.html"><i class="fa-brands fa-whatsapp"></i></a>
@@ -1435,7 +1952,7 @@
                     <a href="index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="service.html">Service</a>
-                    <a href="blog.html">blog</a>
+                    <a href="blog.html">Blog</a>
                     <a href="contact.html">Contact</a>
 
                 </div>
@@ -1446,7 +1963,7 @@
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
+                    <a href="404.html">Pages</a>
                     <a href="404.html">Pricing</a>
                     <a href="404.html">Team</a>
                     <a href="404.html">Operations</a>
@@ -1457,17 +1974,19 @@
 
 
             <div class="foot2">
-                <h2>Services</h2>
+
+                <h2>ERP Services</h2>
 
                 <div class="footer-links">
 
-                    <a href="404.html">pages</a>
-                    <a href="404.html">Pricing</a>
-                    <a href="404.html">Team</a>
-                    <a href="404.html">Operations</a>
-                    <a href="404.html">Source</a>
+                    <a href="404.html">Finance </a>
+                    <a href="404.html">Inventory</a>
+                    <a href="404.html">Resources</a>
+                    <a href="404.html">Supply Chain</a>
+                    <a href="404.html">Customer</a>
 
                 </div>
+
             </div>
 
             <div class="foot2">
@@ -1477,7 +1996,7 @@
 
                     <a href="404.html">+91 12345 67898</a>
                     <a href="404.html">admin@gmail.com</a>
-                    <a href="404.html">Chennai, tamilnadu</a>
+                    <a href="404.html">Chennai, Tamilnadu</a>
 
                 </div>
             </div>
