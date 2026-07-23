@@ -270,6 +270,7 @@ body {
     overflow-y: auto;
     transition: .6s ease;
     transform: translateX(-100%);
+    z-index: 9999;
 
 }
 
