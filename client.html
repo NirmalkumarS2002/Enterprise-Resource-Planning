@@ -205,7 +205,7 @@
             min-height: 80px;
 
             padding: 15px;
-            padding-left:50px;
+            padding-left: 50px;
             display: flex;
             align-items: center;
 
@@ -255,7 +255,7 @@
             font-size: 9px;
         }
 
-        .user-email{
+        .user-email {
             font-size: 12px !important;
         }
 
@@ -278,9 +278,9 @@
             border-radius: 5px;
         }
 
-          .logout-btn span{
+        .logout-btn span {
             font-size: 20px;
-          }
+        }
 
         .logout-btn:hover {
             color: #f2182b;
@@ -646,6 +646,49 @@
 
         .primary-btn span {
             font-size: 18px;
+        }
+
+        
+        .primary-btn2 {
+            min-height: 45px;
+
+            padding: 0 18px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            position: relative;
+
+            z-index: 2;
+
+            border: none;
+
+            border-radius: 5px;
+
+            background: #f2182b;
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .primary-btn2:hover {
+            background: #d60d20;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 25px rgba(242, 24, 43, 0.2);
         }
 
 
@@ -1428,7 +1471,7 @@
 
 
             <div class="sidebar-bottom">
-                    
+
 
                 <button class="logout-btn">Logout
                     <span class="material-symbols-outlined">logout</span>
@@ -1467,7 +1510,7 @@
 
                 <div class="header-right">
 
-                    <div class="header-search">
+                    <div class="header-search errorpage">
 
                         <span class="material-symbols-outlined">
                             search
@@ -1480,7 +1523,7 @@
 
                     <button class="header-icon">
 
-                        <span class="material-symbols-outlined">
+                        <span class="material-symbols-outlined errorpage">
                             notifications
                         </span>
 
@@ -1491,21 +1534,16 @@
 
                     <div class="header-profile">
 
-                    
 
-                            <div class="admin-avatar">
-                       
-                            </div>
 
-                            <div>
-                                <h4 class="username">Client User</h4>
-                                <p class="user-email">client@gmail.com</p>
-                            </div>
+                        <div class="admin-avatar">
 
-            
-                        <span class="material-symbols-outlined">
-                            keyboard_arrow_down
-                        </span>
+                        </div>
+
+                        <div>
+                            <h4 class="username">Client User</h4>
+                            <p class="user-email">client@gmail.com</p>
+                        </div>
 
                     </div>
 
@@ -1715,7 +1753,7 @@
                             <h3>Recent Invoices</h3>
                             <p>View your latest invoices and payment status</p>
                         </div>
-                        <button class="view-btn">View All</button>
+                        <button class="view-btn errorpage">View All</button>
                     </div>
 
                     <div class="table-responsive">
@@ -1809,21 +1847,32 @@
                         <div class="module-row">
                             <div class="module-info">
                                 <div class="module-icon"><span class="material-symbols-outlined">monitoring</span></div>
-                                <div><h4>Business Management</h4><p>Projects and operations management</p></div>
+                                <div>
+                                    <h4>Business Management</h4>
+                                    <p>Projects and operations management</p>
+                                </div>
                             </div>
                             <span class="status active-status">Active</span>
                         </div>
                         <div class="module-row">
                             <div class="module-info">
-                                <div class="module-icon"><span class="material-symbols-outlined">account_balance_wallet</span></div>
-                                <div><h4>Finance Management</h4><p>Invoices, expenses and financial tracking</p></div>
+                                <div class="module-icon"><span
+                                        class="material-symbols-outlined">account_balance_wallet</span></div>
+                                <div>
+                                    <h4>Finance Management</h4>
+                                    <p>Invoices, expenses and financial tracking</p>
+                                </div>
                             </div>
                             <span class="status active-status">Active</span>
                         </div>
                         <div class="module-row">
                             <div class="module-info">
-                                <div class="module-icon"><span class="material-symbols-outlined">inventory_2</span></div>
-                                <div><h4>Inventory Management</h4><p>Products, stock and warehouse resources</p></div>
+                                <div class="module-icon"><span class="material-symbols-outlined">inventory_2</span>
+                                </div>
+                                <div>
+                                    <h4>Inventory Management</h4>
+                                    <p>Products, stock and warehouse resources</p>
+                                </div>
                             </div>
                             <span class="status active-status">Active</span>
                         </div>
@@ -1846,24 +1895,57 @@
                 </div>
 
                 <div class="stats-grid">
-                    <div class="stat-card"><p>Total Projects</p><h2>12</h2></div>
-                    <div class="stat-card"><p>In Progress</p><h2>5</h2></div>
-                    <div class="stat-card"><p>Completed</p><h2>6</h2></div>
-                    <div class="stat-card"><p>Pending</p><h2>1</h2></div>
+                    <div class="stat-card">
+                        <p>Total Projects</p>
+                        <h2>12</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>In Progress</p>
+                        <h2>5</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Completed</p>
+                        <h2>6</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Pending</p>
+                        <h2>1</h2>
+                    </div>
                 </div>
 
                 <div class="dashboard-card table-card">
                     <div class="card-heading">
-                        <div><h3>Project Overview</h3><p>Your latest ERP projects</p></div>
+                        <div>
+                            <h3>Project Overview</h3>
+                            <p>Your latest ERP projects</p>
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <table>
                             <thead>
-                                <tr><th>PROJECT</th><th>MODULE</th><th>PROGRESS</th><th>STATUS</th><th>DEADLINE</th></tr>
+                                <tr>
+                                    <th>PROJECT</th>
+                                    <th>MODULE</th>
+                                    <th>PROGRESS</th>
+                                    <th>STATUS</th>
+                                    <th>DEADLINE</th>
+                                </tr>
                             </thead>
                             <tbody>
-                                <tr><td>Finance ERP Integration</td><td>Finance</td><td>85%</td><td><span class="table-status">In Progress</span></td><td>05 Aug 2026</td></tr>
-                                <tr><td>Inventory Setup</td><td>Inventory</td><td>62%</td><td><span class="table-status">In Progress</span></td><td>18 Aug 2026</td></tr>
+                                <tr>
+                                    <td>Finance ERP Integration</td>
+                                    <td>Finance</td>
+                                    <td>85%</td>
+                                    <td><span class="table-status">In Progress</span></td>
+                                    <td>05 Aug 2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Inventory Setup</td>
+                                    <td>Inventory</td>
+                                    <td>62%</td>
+                                    <td><span class="table-status">In Progress</span></td>
+                                    <td>18 Aug 2026</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1885,31 +1967,61 @@
                 </div>
 
                 <div class="stats-grid">
-                    <div class="stat-card"><p>Total Invoices</p><h2>24</h2></div>
-                    <div class="stat-card"><p>Paid</p><h2>21</h2></div>
-                    <div class="stat-card"><p>Pending</p><h2>2</h2></div>
-                    <div class="stat-card"><p>Total Due</p><h2>₹48,500</h2></div>
+                    <div class="stat-card">
+                        <p>Total Invoices</p>
+                        <h2>24</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Paid</p>
+                        <h2>21</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Pending</p>
+                        <h2>2</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Total Due</p>
+                        <h2>₹48,500</h2>
+                    </div>
                 </div>
 
                 <div class="dashboard-card table-card">
                     <div class="card-heading">
-                        <div><h3>Billing History</h3><p>Recent invoices for your account</p></div>
+                        <div>
+                            <h3>Billing History</h3>
+                            <p>Recent invoices for your account</p>
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <table>
                             <thead>
-                                <tr><th>INVOICE</th><th>SERVICE</th><th>AMOUNT</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr>
+                                <tr>
+                                    <th>INVOICE</th>
+                                    <th>SERVICE</th>
+                                    <th>AMOUNT</th>
+                                    <th>STATUS</th>
+                                    <th>DATE</th>
+                                    <th>ACTION</th>
+                                </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>#INV-2026-042</td><td>ERP Enterprise Plan</td><td>₹32,500</td>
-                                    <td><span class="table-status">Paid</span></td><td>12 Jul 2026</td>
-                                    <td><button class="action-btn"><span class="material-symbols-outlined">download</span></button></td>
+                                    <td>#INV-2026-042</td>
+                                    <td>ERP Enterprise Plan</td>
+                                    <td>₹32,500</td>
+                                    <td><span class="table-status">Paid</span></td>
+                                    <td>12 Jul 2026</td>
+                                    <td><button class="action-btn"><span
+                                                class="material-symbols-outlined">download</span></button></td>
                                 </tr>
                                 <tr>
-                                    <td>#INV-2026-043</td><td>Inventory Module</td><td>₹16,000</td>
-                                    <td><span class="warning">Pending</span></td><td>18 Jul 2026</td>
-                                    <td><button class="action-btn"><span class="material-symbols-outlined">visibility</span></button></td>
+                                    <td>#INV-2026-043</td>
+                                    <td>Inventory Module</td>
+                                    <td>₹16,000</td>
+                                    <td><span class="warning">Pending</span></td>
+                                    <td>18 Jul 2026</td>
+                                    <td><button class="action-btn"><span
+                                                class="material-symbols-outlined">visibility</span></button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1933,15 +2045,30 @@
 
                 <div class="dashboard-card">
                     <div class="card-heading">
-                        <div><h3>Enterprise Plan</h3><p>Your current ERP subscription</p></div>
+                        <div>
+                            <h3>Enterprise Plan</h3>
+                            <p>Your current ERP subscription</p>
+                        </div>
                         <span class="status active-status">Active</span>
                     </div>
 
                     <div class="stats-grid" style="margin-bottom:0;">
-                        <div class="stat-card"><p>Plan</p><h2>Enterprise</h2></div>
-                        <div class="stat-card"><p>Billing</p><h2>Annual</h2></div>
-                        <div class="stat-card"><p>Active Modules</p><h2>6</h2></div>
-                        <div class="stat-card"><p>Renewal</p><h2 style="font-size:18px;">15 Dec 2026</h2></div>
+                        <div class="stat-card">
+                            <p>Plan</p>
+                            <h2>Enterprise</h2>
+                        </div>
+                        <div class="stat-card">
+                            <p>Billing</p>
+                            <h2>Annual</h2>
+                        </div>
+                        <div class="stat-card">
+                            <p>Active Modules</p>
+                            <h2>6</h2>
+                        </div>
+                        <div class="stat-card">
+                            <p>Renewal</p>
+                            <h2 style="font-size:18px;">15 Dec 2026</h2>
+                        </div>
                     </div>
                 </div>
 
@@ -1961,22 +2088,57 @@
                 </div>
 
                 <div class="stats-grid">
-                    <div class="stat-card"><p>Total Tickets</p><h2>18</h2></div>
-                    <div class="stat-card"><p>Open Tickets</p><h2>2</h2></div>
-                    <div class="stat-card"><p>Resolved</p><h2>16</h2></div>
-                    <div class="stat-card"><p>Avg. Response</p><h2>1.2 hrs</h2></div>
+                    <div class="stat-card">
+                        <p>Total Tickets</p>
+                        <h2>18</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Open Tickets</p>
+                        <h2>2</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Resolved</p>
+                        <h2>16</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Avg. Response</p>
+                        <h2>1.2 hrs</h2>
+                    </div>
                 </div>
 
                 <div class="dashboard-card table-card">
                     <div class="card-heading">
-                        <div><h3>Recent Support Tickets</h3><p>Track your latest support requests</p></div>
+                        <div>
+                            <h3>Recent Support Tickets</h3>
+                            <p>Track your latest support requests</p>
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>TICKET</th><th>SUBJECT</th><th>PRIORITY</th><th>STATUS</th><th>UPDATED</th></tr></thead>
+                            <thead>
+                                <tr>
+                                    <th>TICKET</th>
+                                    <th>SUBJECT</th>
+                                    <th>PRIORITY</th>
+                                    <th>STATUS</th>
+                                    <th>UPDATED</th>
+                                </tr>
+                            </thead>
                             <tbody>
-                                <tr><td>#SUP-1084</td><td>Invoice export issue</td><td>Medium</td><td><span class="table-status">Open</span></td><td>Today</td></tr>
-                                <tr><td>#SUP-1078</td><td>Inventory sync support</td><td>High</td><td><span class="table-status">Resolved</span></td><td>18 Jul 2026</td></tr>
+                                <tr>
+                                    <td>#SUP-1084</td>
+                                    <td>Invoice export issue</td>
+                                    <td>Medium</td>
+                                    <td><span class="table-status">Open</span></td>
+                                    <td>Today</td>
+                                </tr>
+                                <tr>
+                                    <td>#SUP-1078</td>
+                                    <td>Inventory sync support</td>
+                                    <td>High</td>
+                                    <td><span class="table-status">Resolved</span></td>
+                                    <td>18 Jul 2026</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2002,8 +2164,12 @@
 
                         <div class="module-row">
                             <div class="module-info">
-                                <div class="module-icon"><span class="material-symbols-outlined">receipt_long</span></div>
-                                <div><h4>New Invoice Generated</h4><p>Invoice #INV-2026-043 is now available.</p></div>
+                                <div class="module-icon"><span class="material-symbols-outlined">receipt_long</span>
+                                </div>
+                                <div>
+                                    <h4>New Invoice Generated</h4>
+                                    <p>Invoice #INV-2026-043 is now available.</p>
+                                </div>
                             </div>
                             <span class="warning">Today</span>
                         </div>
@@ -2011,15 +2177,22 @@
                         <div class="module-row">
                             <div class="module-info">
                                 <div class="module-icon"><span class="material-symbols-outlined">task_alt</span></div>
-                                <div><h4>Project Milestone Completed</h4><p>Workforce ERP testing has been completed.</p></div>
+                                <div>
+                                    <h4>Project Milestone Completed</h4>
+                                    <p>Workforce ERP testing has been completed.</p>
+                                </div>
                             </div>
                             <span class="status active-status">Completed</span>
                         </div>
 
                         <div class="module-row">
                             <div class="module-info">
-                                <div class="module-icon"><span class="material-symbols-outlined">support_agent</span></div>
-                                <div><h4>Support Ticket Updated</h4><p>Your support request has received a reply.</p></div>
+                                <div class="module-icon"><span class="material-symbols-outlined">support_agent</span>
+                                </div>
+                                <div>
+                                    <h4>Support Ticket Updated</h4>
+                                    <p>Your support request has received a reply.</p>
+                                </div>
                             </div>
                             <span class="increase">New</span>
                         </div>
@@ -2041,32 +2214,38 @@
                     </div>
                 </div>
 
-                <div class="dashboard-card settings-card">
+          <div class="dashboard-card settings-card">
+
                     <h3>Profile Information</h3>
 
                     <div class="settings-grid">
+
                         <div>
-                            <label>Client Name</label>
-                            <input type="text" value="Client User">
+                            <label>Admin Name</label>
+                            <input type="text" id="adminName" value="Client User">
                         </div>
 
                         <div>
                             <label>Email Address</label>
-                            <input type="email" value="client@gmail.com">
+                            <input type="email" id="adminEmail" value="client@gmail.com">
                         </div>
 
                         <div>
-                            <label>Company Name</label>
-                            <input type="text" value="TechNova Pvt Ltd">
+                            <label>Role</label>
+                            <input type="text" value="Client" disabled>
                         </div>
 
                         <div>
                             <label>Phone Number</label>
-                            <input type="text" value="+91 98765 43210">
+                            <input type="text" id="adminPhone" value="9876543210" maxlength="10">
                         </div>
+
                     </div>
 
-                    <button class="primary-btn">Save Changes</button>
+                    <button class="primary-btn2" id="savebtn">
+                        Save Changes
+                    </button>
+
                 </div>
 
             </section>
@@ -2113,7 +2292,12 @@
                 // Add active to clicked menu
 
                 menu.classList.add("active");
+                window.scrollTo({
+                    top:"0px",
+                    behavior:"smooth"
+                })
 
+             
 
                 // Hide all sections
 
@@ -2235,7 +2419,7 @@
 
         if (savedEmail) { userEmail.textContent = savedEmail; }
 
-           //errorpage
+        //errorpage
 
         let errorpage = document.querySelectorAll(".primary-btn");
 
@@ -2248,6 +2432,115 @@
             });
 
         });
+
+        //
+        let erpage = document.querySelectorAll(".errorpage")
+        erpage.forEach((error) => {
+            error.addEventListener("click", () => {
+                window.location.href = "404.html"
+            })
+        })
+
+              //
+
+        let adminName = document.querySelector("#adminName");
+let adminEmail = document.querySelector("#adminEmail");
+let adminPhone = document.querySelector("#adminPhone");
+let savebtn = document.querySelector("#savebtn");
+
+
+// ========================================
+// 1. NAME - Letters and spaces only
+// ========================================
+
+adminName.addEventListener("input", () => {
+
+    adminName.value = adminName.value.replace(/[^A-Za-z\s]/g, "");
+
+});
+
+
+// ========================================
+// 2. PHONE - Numbers only
+// ========================================
+
+adminPhone.addEventListener("input", () => {
+
+    adminPhone.value = adminPhone.value.replace(/[^0-9]/g, "");
+
+});
+
+
+// ========================================
+// 3. SAVE BUTTON VALIDATION
+// ========================================
+
+savebtn.addEventListener("click", () => {
+
+    let nameValue = adminName.value.trim();
+    let emailValue = adminEmail.value.trim();
+    let phoneValue = adminPhone.value.trim();
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+    // Name validation
+    if (nameValue === "") {
+
+        alert("Please enter Client name");
+        adminName.focus();
+        return;
+
+    }
+
+
+    // Email empty validation
+    if (emailValue === "") {
+
+        alert("Please enter email address");
+        adminEmail.focus();
+        return;
+
+    }
+
+
+    // Email format validation
+    if (!emailPattern.test(emailValue)) {
+
+        alert("Please enter a valid email address");
+        adminEmail.focus();
+        return;
+
+    }
+
+
+    // Phone empty validation
+    if (phoneValue === "") {
+
+        alert("Please enter phone number");
+        adminPhone.focus();
+        return;
+
+    }
+
+
+    // Phone 10 digit validation
+    if (phoneValue.length !== 10) {
+
+        alert("Phone number must be 10 digits");
+        adminPhone.focus();
+        return;
+
+    }
+
+
+    // All fields correct
+    alert("Profile updated successfully!");
+    window.location.href="404.html"
+
+});
+
+
 
     </script>
 </body>

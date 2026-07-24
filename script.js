@@ -38,12 +38,12 @@ footerBtn.addEventListener("click", () => {
 
         alert("Please enter your email address");
 
-    } 
+    }
     else if (!emailPattern.test(emailValue)) {
 
         alert("Please enter a valid email address");
 
-    } 
+    }
     else {
 
         alert("Subscribed successfully!");
@@ -88,3 +88,13 @@ sideBtn.addEventListener("click", (e) => {
     }
 
 });
+
+//
+let errorpage = document.querySelectorAll(".errorpage")
+errorpage.forEach((error) => {
+    error.addEventListener("click", () => {
+        window.location.href = "404.html"
+    })
+})
+
+

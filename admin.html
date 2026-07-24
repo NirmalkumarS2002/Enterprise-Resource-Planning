@@ -648,6 +648,49 @@
             font-size: 18px;
         }
 
+        .primary-btn2{
+                   min-height: 45px;
+
+            padding: 0 18px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            position: relative;
+
+            z-index: 2;
+
+            border: none;
+
+            border-radius: 5px;
+
+            background: #f2182b;
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        
+        .primary-btn2:hover {
+            background: #d60d20;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 25px rgba(242, 24, 43, 0.2);
+        }
+
 
         /* ===========================
    STATS
@@ -1470,7 +1513,7 @@
 
                     <div class="header-search">
 
-                        <span class="material-symbols-outlined">
+                        <span class="material-symbols-outlined errorpage">
                             search
                         </span>
 
@@ -1481,7 +1524,7 @@
 
                     <button class="header-icon">
 
-                        <span class="material-symbols-outlined">
+                        <span class="material-symbols-outlined errorpage">
                             notifications
                         </span>
 
@@ -1503,10 +1546,6 @@
                             <p class="user-email">Administrator</p>
                         </div>
 
-
-                        <span class="material-symbols-outlined">
-                            keyboard_arrow_down
-                        </span>
 
                     </div>
 
@@ -1850,7 +1889,7 @@
                             <p>Latest registered enterprise clients</p>
                         </div>
 
-                        <button class="view-btn">
+                        <button class="view-btn errorpage">
                             View All
                         </button>
 
@@ -2285,12 +2324,12 @@
 
                         <div>
                             <label>Admin Name</label>
-                            <input type="text" value="Admin User">
+                            <input type="text" id="adminName" value="Admin User">
                         </div>
 
                         <div>
                             <label>Email Address</label>
-                            <input type="email" value="admin@gmail.com">
+                            <input type="email" id="adminEmail" value="admin@gmail.com">
                         </div>
 
                         <div>
@@ -2300,12 +2339,12 @@
 
                         <div>
                             <label>Phone Number</label>
-                            <input type="text" value="+91 98765 43210">
+                            <input type="text" id="adminPhone" value="9876543210" maxlength="10">
                         </div>
 
                     </div>
 
-                    <button class="primary-btn">
+                    <button class="primary-btn2" id="savebtn">
                         Save Changes
                     </button>
 
@@ -2355,6 +2394,13 @@
                 // Add active to clicked menu
 
                 menu.classList.add("active");
+
+             
+                    window.scrollTo ({
+                        top:"0px",
+                        behavior:"smooth"
+                    })
+        
 
 
                 // Hide all sections
@@ -2477,7 +2523,7 @@
 
         userEmail.textContent = savedEmail;
 
- 
+
 
         //errorpage
 
@@ -2492,6 +2538,114 @@
             });
 
         });
+
+        let erpage = document.querySelectorAll(".errorpage")
+        erpage.forEach((error) => {
+            error.addEventListener("click", () => {
+                window.location.href = "404.html"
+            })
+        })
+
+
+        //
+
+        let adminName = document.querySelector("#adminName");
+let adminEmail = document.querySelector("#adminEmail");
+let adminPhone = document.querySelector("#adminPhone");
+let savebtn = document.querySelector("#savebtn");
+
+
+// ========================================
+// 1. NAME - Letters and spaces only
+// ========================================
+
+adminName.addEventListener("input", () => {
+
+    adminName.value = adminName.value.replace(/[^A-Za-z\s]/g, "");
+
+});
+
+
+// ========================================
+// 2. PHONE - Numbers only
+// ========================================
+
+adminPhone.addEventListener("input", () => {
+
+    adminPhone.value = adminPhone.value.replace(/[^0-9]/g, "");
+
+});
+
+
+// ========================================
+// 3. SAVE BUTTON VALIDATION
+// ========================================
+
+savebtn.addEventListener("click", () => {
+
+    let nameValue = adminName.value.trim();
+    let emailValue = adminEmail.value.trim();
+    let phoneValue = adminPhone.value.trim();
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+    // Name validation
+    if (nameValue === "") {
+
+        alert("Please enter admin name");
+        adminName.focus();
+        return;
+
+    }
+
+
+    // Email empty validation
+    if (emailValue === "") {
+
+        alert("Please enter email address");
+        adminEmail.focus();
+        return;
+
+    }
+
+
+    // Email format validation
+    if (!emailPattern.test(emailValue)) {
+
+        alert("Please enter a valid email address");
+        adminEmail.focus();
+        return;
+
+    }
+
+
+    // Phone empty validation
+    if (phoneValue === "") {
+
+        alert("Please enter phone number");
+        adminPhone.focus();
+        return;
+
+    }
+
+
+    // Phone 10 digit validation
+    if (phoneValue.length !== 10) {
+
+        alert("Phone number must be 10 digits");
+        adminPhone.focus();
+        return;
+
+    }
+
+
+    // All fields correct
+    alert("Profile updated successfully!");
+    window.location.href="404.html"
+
+});
+
 
 
     </script>
