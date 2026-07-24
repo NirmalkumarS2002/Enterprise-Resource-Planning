@@ -648,8 +648,8 @@
             font-size: 18px;
         }
 
-        .primary-btn2{
-                   min-height: 45px;
+        .primary-btn2 {
+            min-height: 45px;
 
             padding: 0 18px;
 
@@ -681,7 +681,7 @@
             transition: 0.3s;
         }
 
-        
+
         .primary-btn2:hover {
             background: #d60d20;
 
@@ -1407,6 +1407,167 @@
             }
 
         }
+
+        /**/
+
+        .revenue-dropdown {
+            position: relative;
+            width: 100px;
+        }
+
+        /* Dropdown Button */
+
+        .revenue-dropdown-btn {
+            width: 100%;
+            height: 42px;
+            padding: 0 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+             
+            background: #151515;
+            color: #d6d6d6;
+
+            border: 1px solid #333;
+            border-radius: 6px;
+
+            font-family: inherit;
+            font-size: 12px;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+        .revenue-dropdown-btn:hover {
+            border-color: #ef172f;
+            background: #191919;
+        }
+
+        .revenue-dropdown.open .revenue-dropdown-btn {
+            border-color: #ef172f;
+
+            box-shadow: 0 0 0 3px rgba(239, 23, 47, 0.08);
+        }
+
+
+        /* Arrow */
+
+        .dropdown-arrow {
+            font-size: 19px !important;
+            color: #777;
+
+            transition: transform 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .revenue-dropdown.open .dropdown-arrow {
+            transform: rotate(180deg);
+            color: #ef172f;
+        }
+
+
+        /* Dropdown Menu */
+
+        .revenue-dropdown-menu {
+            position: absolute;
+
+            top: calc(100% + 7px);
+            left: 0;
+
+            width: 100%;
+
+            padding: 6px;
+
+            background: #151515;
+
+            border: 1px solid #303030;
+            border-radius: 7px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.5);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateY(-8px);
+
+            transition: 0.25s ease;
+
+            z-index: 100;
+        }
+
+
+        /* Open Dropdown */
+
+        .revenue-dropdown.open .revenue-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+
+            transform: translateY(0);
+        }
+
+
+        /* Dropdown Items */
+
+        .revenue-dropdown-item {
+            position: relative;
+
+            padding: 10px 12px;
+
+            color: #8e8e8e;
+
+            font-size: 12px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+
+        /* Hover */
+
+        .revenue-dropdown-item:hover {
+            color: #ffffff;
+
+            background: rgba(239, 23, 47, 0.1);
+
+            padding-left: 16px;
+        }
+
+
+        /* Selected Item */
+
+        .revenue-dropdown-item.active {
+            color: #ef172f;
+
+            background: rgba(239, 23, 47, 0.08);
+        }
+
+
+        /* Red Indicator */
+
+        .revenue-dropdown-item.active::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 2px;
+            height: 16px;
+
+            background: #ef172f;
+
+            border-radius: 5px;
+        }
     </style>
 </head>
 
@@ -1725,10 +1886,29 @@
                                 <p>Monthly business performance</p>
                             </div>
 
-                            <select>
-                                <option>Last 6 Months</option>
-                                <option>Last Year</option>
-                            </select>
+                            <div class="revenue-dropdown" id="revenueDropdown">
+
+                                <button class="revenue-dropdown-btn" type="button">
+                                    <span id="selectedPeriod">Months</span>
+
+                                    <span class="material-symbols-outlined dropdown-arrow">
+                                        keyboard_arrow_down
+                                    </span>
+                                </button>
+
+                                <div class="revenue-dropdown-menu">
+
+                                    <div class="revenue-dropdown-item active" data-value="6months">
+                                        Months
+                                    </div>
+
+                                    <div class="revenue-dropdown-item" data-value="year">
+                                       Year
+                                    </div>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
@@ -2395,12 +2575,12 @@
 
                 menu.classList.add("active");
 
-             
-                    window.scrollTo ({
-                        top:"0px",
-                        behavior:"smooth"
-                    })
-        
+
+                window.scrollTo({
+                    top: "0px",
+                    behavior: "smooth"
+                })
+
 
 
                 // Hide all sections
@@ -2550,101 +2730,168 @@
         //
 
         let adminName = document.querySelector("#adminName");
-let adminEmail = document.querySelector("#adminEmail");
-let adminPhone = document.querySelector("#adminPhone");
-let savebtn = document.querySelector("#savebtn");
+        let adminEmail = document.querySelector("#adminEmail");
+        let adminPhone = document.querySelector("#adminPhone");
+        let savebtn = document.querySelector("#savebtn");
 
 
-// ========================================
-// 1. NAME - Letters and spaces only
-// ========================================
+        // ========================================
+        // 1. NAME - Letters and spaces only
+        // ========================================
 
-adminName.addEventListener("input", () => {
+        adminName.addEventListener("input", () => {
 
-    adminName.value = adminName.value.replace(/[^A-Za-z\s]/g, "");
+            adminName.value = adminName.value.replace(/[^A-Za-z\s]/g, "");
 
-});
-
-
-// ========================================
-// 2. PHONE - Numbers only
-// ========================================
-
-adminPhone.addEventListener("input", () => {
-
-    adminPhone.value = adminPhone.value.replace(/[^0-9]/g, "");
-
-});
+        });
 
 
-// ========================================
-// 3. SAVE BUTTON VALIDATION
-// ========================================
+        // ========================================
+        // 2. PHONE - Numbers only
+        // ========================================
 
-savebtn.addEventListener("click", () => {
+        adminPhone.addEventListener("input", () => {
 
-    let nameValue = adminName.value.trim();
-    let emailValue = adminEmail.value.trim();
-    let phoneValue = adminPhone.value.trim();
+            adminPhone.value = adminPhone.value.replace(/[^0-9]/g, "");
 
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        });
 
 
-    // Name validation
-    if (nameValue === "") {
+        // ========================================
+        // 3. SAVE BUTTON VALIDATION
+        // ========================================
 
-        alert("Please enter admin name");
-        adminName.focus();
-        return;
+        savebtn.addEventListener("click", () => {
 
-    }
+            let nameValue = adminName.value.trim();
+            let emailValue = adminEmail.value.trim();
+            let phoneValue = adminPhone.value.trim();
 
-
-    // Email empty validation
-    if (emailValue === "") {
-
-        alert("Please enter email address");
-        adminEmail.focus();
-        return;
-
-    }
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 
-    // Email format validation
-    if (!emailPattern.test(emailValue)) {
+            // Name validation
+            if (nameValue === "") {
 
-        alert("Please enter a valid email address");
-        adminEmail.focus();
-        return;
+                alert("Please enter admin name");
+                adminName.focus();
+                return;
 
-    }
-
-
-    // Phone empty validation
-    if (phoneValue === "") {
-
-        alert("Please enter phone number");
-        adminPhone.focus();
-        return;
-
-    }
+            }
 
 
-    // Phone 10 digit validation
-    if (phoneValue.length !== 10) {
+            // Email empty validation
+            if (emailValue === "") {
 
-        alert("Phone number must be 10 digits");
-        adminPhone.focus();
-        return;
+                alert("Please enter email address");
+                adminEmail.focus();
+                return;
 
-    }
+            }
 
 
-    // All fields correct
-    alert("Profile updated successfully!");
-    window.location.href="404.html"
+            // Email format validation
+            if (!emailPattern.test(emailValue)) {
 
-});
+                alert("Please enter a valid email address");
+                adminEmail.focus();
+                return;
+
+            }
+
+
+            // Phone empty validation
+            if (phoneValue === "") {
+
+                alert("Please enter phone number");
+                adminPhone.focus();
+                return;
+
+            }
+
+
+            // Phone 10 digit validation
+            if (phoneValue.length !== 10) {
+
+                alert("Phone number must be 10 digits");
+                adminPhone.focus();
+                return;
+
+            }
+
+
+            // All fields correct
+            alert("Profile updated successfully!");
+            window.location.href = "404.html"
+
+        });
+
+
+        //
+
+        let dropdown = document.querySelector("#revenueDropdown");
+
+        let dropdownBtn =
+            dropdown.querySelector(".revenue-dropdown-btn");
+
+        let dropdownItems =
+            dropdown.querySelectorAll(".revenue-dropdown-item");
+
+        let selectedPeriod =
+            document.querySelector("#selectedPeriod");
+
+
+        // Open / Close Dropdown
+
+        dropdownBtn.addEventListener("click", () => {
+
+            dropdown.classList.toggle("open");
+
+        });
+
+
+        // Select Dropdown Item
+
+        dropdownItems.forEach((item) => {
+
+            item.addEventListener("click", () => {
+
+                // Selected text change
+                selectedPeriod.textContent =
+                    item.textContent.trim();
+
+
+                // Remove previous active
+                dropdownItems.forEach((option) => {
+
+                    option.classList.remove("active");
+
+                });
+
+
+                // Add active to selected option
+                item.classList.add("active");
+
+
+                // Close dropdown
+                dropdown.classList.remove("open");
+
+            });
+
+        });
+
+
+        // Click outside → close dropdown
+
+        document.addEventListener("click", (e) => {
+
+            if (!dropdown.contains(e.target)) {
+
+                dropdown.classList.remove("open");
+
+            }
+
+        });
 
 
 
